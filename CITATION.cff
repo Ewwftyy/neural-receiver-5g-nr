@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "Neural and hybrid receivers for 5G NR PUSCH: training coverage and robustness"
+message: "If you use this code, please cite it as below."
+type: software
+authors:
+  - family-names: "Al Rabby"
+    given-names: "Efty"
+    affiliation: "Islamic University of Technology (IUT), Dhaka, Bangladesh"
+repository-code: "https://github.com/USERNAME/neural-receiver-5g-nr"
+license: MIT
+keywords:
+  - 5G NR
+  - neural receiver
+  - PUSCH
+  - channel estimation
+  - machine learning for communications
+  - Sionna

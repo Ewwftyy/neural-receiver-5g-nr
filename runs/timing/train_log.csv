@@ -1,0 +1,2 @@
+step,train_loss,lr,val_bmd_rate,val_bmd_rate_classical,elapsed_s
+500,0.17393,0.00e+00,0.75095,0.74293,9

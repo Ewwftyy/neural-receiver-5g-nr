@@ -1,0 +1,6 @@
+# Install PyTorch with CUDA first, using the command from https://pytorch.org/get-started/locally/
+# Tested with: Python 3.12, torch 2.14 (cu130), sionna 2.1.0, Windows 11 + RTX 4050
+sionna>=2.1
+matplotlib
+numpy
+jupyterlab

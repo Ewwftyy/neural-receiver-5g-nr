@@ -1,0 +1,15 @@
+scenario,receiver,ebno_db,bler,ber,block_errors,blocks
+clean_in_distribution,ls_lin,4,0.00830078125,0.0008315554090366242,17,2048
+clean_in_distribution,ls_lin_cfo,4,0.00830078125,0.0008272790605095542,17,2048
+clean_in_distribution,lmmse_nominal,4,0.0029296875,0.00030789709394904457,6,2048
+clean_in_distribution,lmmse_nominal_cfo,4,0.0029296875,0.0002857378333996815,6,2048
+clean_in_distribution,perfect_csi,4,0.00244140625,0.00017882912022292992,5,2048
+clean_in_distribution,neural,4,0.00341796875,0.0003036207454219745,7,2048
+clean_in_distribution,hybrid,4,0.00341796875,0.00045329294386942673,7,2048
+clean_in_distribution,ls_lin,8,0.0,0.0,0,2048
+clean_in_distribution,ls_lin_cfo,8,0.0,0.0,0,2048
+clean_in_distribution,lmmse_nominal,8,0.0,0.0,0,2048
+clean_in_distribution,lmmse_nominal_cfo,8,0.0,0.0,0,2048
+clean_in_distribution,perfect_csi,8,0.0,0.0,0,2048
+clean_in_distribution,neural,8,0.0,0.0,0,2048
+clean_in_distribution,hybrid,8,0.0,0.0,0,2048

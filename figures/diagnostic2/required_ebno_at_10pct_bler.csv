@@ -1,0 +1,8 @@
+scenario,receiver,ebno_db_at_10pct_bler
+diag2_tdlD_30mps_no_impairments,ls_lin,3.11
+diag2_tdlD_30mps_no_impairments,ls_lin_cfo,3.12
+diag2_tdlD_30mps_no_impairments,lmmse_nominal,2.38
+diag2_tdlD_30mps_no_impairments,lmmse_nominal_cfo,3.22
+diag2_tdlD_30mps_no_impairments,neural,2.43
+diag2_tdlD_30mps_no_impairments,hybrid,2.49
+diag2_tdlD_30mps_no_impairments,perfect_csi,2.14

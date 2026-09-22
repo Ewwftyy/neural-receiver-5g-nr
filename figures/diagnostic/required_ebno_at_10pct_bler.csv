@@ -1,0 +1,13 @@
+scenario,receiver,ebno_db_at_10pct_bler
+diag_tdlD_30mps_no_impairments,ls_lin_cfo,3.11
+diag_tdlD_30mps_no_impairments,lmmse_nominal_cfo,3.23
+diag_tdlD_30mps_no_impairments,neural,2.42
+diag_tdlD_30mps_no_impairments,hybrid,2.49
+diag_tdlD_3mps_impaired,ls_lin_cfo,3.14
+diag_tdlD_3mps_impaired,lmmse_nominal_cfo,2.32
+diag_tdlD_3mps_impaired,neural,2.43
+diag_tdlD_3mps_impaired,hybrid,2.55
+diag_tdlC_30mps_impaired,ls_lin_cfo,3.66
+diag_tdlC_30mps_impaired,lmmse_nominal_cfo,2.83
+diag_tdlC_30mps_impaired,neural,2.84
+diag_tdlC_30mps_impaired,hybrid,2.92

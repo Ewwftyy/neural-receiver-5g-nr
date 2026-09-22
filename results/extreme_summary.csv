@@ -1,0 +1,16 @@
+scenario,receiver,ebno_db_at_target,status,gap_vs_genie_db,extra_power_vs_genie_pct,gap_vs_practical_db,extra_power_vs_practical_pct,gap_vs_ls_db,extra_power_vs_ls_pct
+speed_tdlC_60mps,ls_lin_cfo,8.89,ok,-0.03,-0.65,-0.07,-1.67,0.00,0.00
+speed_tdlC_60mps,lmmse_empirical_cfo,8.92,ok,0.00,0.00,-0.04,-1.02,0.03,0.66
+speed_tdlC_60mps,lmmse_practical_cfo,8.97,ok,0.04,1.03,0.00,0.00,0.07,1.69
+speed_tdlC_60mps,neural,8.68,ok,-0.24,-5.35,-0.28,-6.32,-0.21,-4.73
+speed_tdlC_60mps,hybrid,8.60,ok,-0.32,-7.03,-0.36,-7.97,-0.29,-6.42
+delay_tdlC_1500ns,ls_lin_cfo,7.17,ok,1.74,49.25,-0.99,-20.33,0.00,0.00
+delay_tdlC_1500ns,lmmse_empirical_cfo,5.43,ok,0.00,0.00,-2.73,-46.62,-1.74,-33.00
+delay_tdlC_1500ns,lmmse_practical_cfo,8.15,ok,2.73,87.34,0.00,0.00,0.99,25.52
+delay_tdlC_1500ns,neural,7.82,ok,2.39,73.33,-0.34,-7.48,0.65,16.13
+delay_tdlC_1500ns,hybrid,5.63,ok,0.20,4.76,-2.52,-44.08,-1.54,-29.81
+delay_tdlC_2000ns,ls_lin_cfo,10.06,ok,3.78,138.60,nan,nan,0.00,0.00
+delay_tdlC_2000ns,lmmse_empirical_cfo,6.28,ok,0.00,0.00,nan,nan,-3.78,-58.09
+delay_tdlC_2000ns,lmmse_practical_cfo,nan,never reached target in tested range,nan,nan,nan,nan,nan,nan
+delay_tdlC_2000ns,neural,12.25,ok,5.97,295.25,nan,nan,2.19,65.65
+delay_tdlC_2000ns,hybrid,7.46,ok,1.18,31.12,nan,nan,-2.60,-45.05

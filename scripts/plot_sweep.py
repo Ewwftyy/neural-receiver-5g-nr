@@ -1,0 +1,96 @@
+"""Required Eb/N0 (10 % BLER) versus user speed and versus delay spread.
+
+    python plot_sweep.py --csv ../results/eval_sweep.csv --outdir ../figures/sweep
+
+Expects scenario names like speed_tdlC_30mps and delay_tdlC_600ns (as created by
+make_configs.py). Shaded regions mark conditions outside the training range.
+Writes speed_sweep.png and delay_spread_sweep.png. No console output.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import math
+import os
+import re
+from collections import defaultdict
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+
+from plot_results import LABELS, STYLES, required_ebno
+
+ORDER = ["ls_lin_cfo", "lmmse_practical_cfo", "lmmse_empirical_cfo", "neural", "hybrid"]
+
+
+def sweep_plot(curves, xlabel, title, train_max, path):
+    fig, ax = plt.subplots(figsize=(9.5, 4.4))
+    all_x = sorted({x for pts in curves.values() for x, _ in pts})
+    if not all_x:
+        plt.close(fig)
+        return
+    failures = []
+    for rx in ORDER + [r for r in curves if r not in ORDER]:
+        if rx not in curves:
+            continue
+        pts = sorted(p for p in curves[rx] if not math.isnan(p[1]))
+        if pts:
+            ax.plot([p[0] for p in pts], [p[1] for p in pts], label=LABELS.get(rx, rx), **STYLES.get(rx, {}))
+        failures += [(x, rx) for x, y in curves[rx] if math.isnan(y)]
+    if failures:
+        # Receivers that never reached 10 % BLER at a condition: marked with an x above the curves
+        top = ax.get_ylim()[1]
+        span = (all_x[-1] - all_x[0]) or 1.0
+        for i, (x, rx) in enumerate(failures):
+            # stagger horizontally so overlapping failures stay visible
+            offset = (ORDER.index(rx) - 2) * 0.012 * span if rx in ORDER else 0.0
+            ax.plot(x + offset, top, marker="x", markersize=9, linestyle="none",
+                    color=STYLES.get(rx, {}).get("color", "black"), clip_on=False,
+                    label="Did not reach 10 % BLER" if i == 0 else None)
+    if train_max is not None and all_x[-1] > train_max:
+        ax.axvspan(train_max, all_x[-1], color="tab:gray", alpha=0.12, label="Outside training range")
+    ax.set_xlabel(xlabel)
+    ax.set_ylabel("Eb/N0 for 10 % BLER (dB)")
+    ax.set_title(title)
+    ax.grid(True, alpha=0.3)
+    ax.legend(fontsize=8, loc="upper left", bbox_to_anchor=(1.02, 1.0), borderaxespad=0.0)
+    fig.tight_layout()
+    fig.savefig(path, dpi=200, bbox_inches="tight")
+    plt.close(fig)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--csv", required=True, nargs="+", help="one or more evaluation CSVs (merged)")
+    parser.add_argument("--outdir", required=True)
+    parser.add_argument("--train-max-speed", type=float, default=15.0)
+    parser.add_argument("--train-max-delay", type=float, default=300.0)
+    args = parser.parse_args()
+    os.makedirs(args.outdir, exist_ok=True)
+
+    points = defaultdict(lambda: defaultdict(list))
+    for path in args.csv:
+        with open(path) as f:
+            for row in csv.DictReader(f):
+                points[row["scenario"]][row["receiver"]].append((float(row["ebno_db"]), float(row["bler"])))
+
+    speed, delay = defaultdict(list), defaultdict(list)
+    for scenario, receivers in points.items():
+        m_speed = re.match(r"speed_.*?_(\d+(?:\.\d+)?)mps$", scenario)
+        m_delay = re.match(r"delay_.*?_(\d+(?:\.\d+)?)ns$", scenario)
+        for rx, pts in receivers.items():
+            value = required_ebno(pts)
+            if m_speed:
+                speed[rx].append((float(m_speed.group(1)), value))
+            if m_delay:
+                delay[rx].append((float(m_delay.group(1)), value))
+
+    sweep_plot(speed, "User speed (m/s)", "Robustness to mobility (TDL-C, impaired)",
+               args.train_max_speed, os.path.join(args.outdir, "speed_sweep.png"))
+    sweep_plot(delay, "RMS delay spread (ns)", "Robustness to delay spread (TDL-C, impaired)",
+               args.train_max_delay, os.path.join(args.outdir, "delay_spread_sweep.png"))
+
+
+if __name__ == "__main__":
+    main()

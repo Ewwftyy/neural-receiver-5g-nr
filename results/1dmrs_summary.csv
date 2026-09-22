@@ -1,0 +1,36 @@
+scenario,receiver,ebno_db_at_target,status,gap_vs_genie_db,extra_power_vs_genie_pct,gap_vs_practical_db,extra_power_vs_practical_pct,gap_vs_ls_db,extra_power_vs_ls_pct
+speed_tdlC_3mps,ls_lin_cfo,2.98,ok,0.78,19.62,0.76,19.09,0.00,0.00
+speed_tdlC_3mps,lmmse_empirical_cfo,2.20,ok,0.00,0.00,-0.02,-0.44,-0.78,-16.40
+speed_tdlC_3mps,lmmse_practical_cfo,2.22,ok,0.02,0.44,0.00,0.00,-0.76,-16.03
+speed_tdlC_3mps,neural,2.08,ok,-0.12,-2.83,-0.14,-3.26,-0.90,-18.77
+speed_tdlC_3mps,hybrid,2.65,ok,0.45,10.90,0.43,10.41,-0.33,-7.28
+speed_tdlC_10mps,ls_lin_cfo,3.57,ok,0.77,19.34,0.75,18.86,0.00,0.00
+speed_tdlC_10mps,lmmse_empirical_cfo,2.80,ok,0.00,0.00,-0.02,-0.41,-0.77,-16.21
+speed_tdlC_10mps,lmmse_practical_cfo,2.82,ok,0.02,0.41,0.00,0.00,-0.75,-15.87
+speed_tdlC_10mps,neural,2.25,ok,-0.56,-12.00,-0.57,-12.36,-1.32,-26.27
+speed_tdlC_10mps,hybrid,3.03,ok,0.23,5.43,0.21,5.00,-0.54,-11.66
+speed_tdlC_20mps,ls_lin_cfo,7.98,ok,-0.12,-2.77,1.08,28.09,0.00,0.00
+speed_tdlC_20mps,lmmse_empirical_cfo,8.10,ok,0.00,0.00,1.20,31.74,0.12,2.85
+speed_tdlC_20mps,lmmse_practical_cfo,6.90,ok,-1.20,-24.09,0.00,0.00,-1.08,-21.93
+speed_tdlC_20mps,neural,2.82,ok,-5.28,-70.33,-4.08,-60.91,-5.15,-69.48
+speed_tdlC_20mps,hybrid,4.39,ok,-3.70,-57.39,-2.51,-43.86,-3.58,-56.17
+speed_tdlC_30mps,ls_lin_cfo,nan,never reached target in tested range,nan,nan,nan,nan,nan,nan
+speed_tdlC_30mps,lmmse_empirical_cfo,nan,never reached target in tested range,nan,nan,nan,nan,nan,nan
+speed_tdlC_30mps,lmmse_practical_cfo,nan,never reached target in tested range,nan,nan,nan,nan,nan,nan
+speed_tdlC_30mps,neural,4.47,ok,nan,nan,nan,nan,nan,nan
+speed_tdlC_30mps,hybrid,6.39,ok,nan,nan,nan,nan,nan,nan
+speed_tdlC_45mps,ls_lin_cfo,nan,never reached target in tested range,nan,nan,nan,nan,nan,nan
+speed_tdlC_45mps,lmmse_empirical_cfo,nan,never reached target in tested range,nan,nan,nan,nan,nan,nan
+speed_tdlC_45mps,lmmse_practical_cfo,nan,never reached target in tested range,nan,nan,nan,nan,nan,nan
+speed_tdlC_45mps,neural,nan,never reached target in tested range,nan,nan,nan,nan,nan,nan
+speed_tdlC_45mps,hybrid,nan,never reached target in tested range,nan,nan,nan,nan,nan,nan
+unseen_tdlD_30mps,ls_lin_cfo,nan,never reached target in tested range,nan,nan,nan,nan,nan,nan
+unseen_tdlD_30mps,lmmse_empirical_cfo,2.69,ok,0.00,0.00,nan,nan,nan,nan
+unseen_tdlD_30mps,lmmse_practical_cfo,nan,never reached target in tested range,nan,nan,nan,nan,nan,nan
+unseen_tdlD_30mps,neural,3.80,ok,1.10,28.90,nan,nan,nan,nan
+unseen_tdlD_30mps,hybrid,5.67,ok,2.98,98.41,nan,nan,nan,nan
+unseen_tdlE_10mps,ls_lin_cfo,3.32,ok,1.27,33.90,0.65,16.05,0.00,0.00
+unseen_tdlE_10mps,lmmse_empirical_cfo,2.05,ok,0.00,0.00,-0.62,-13.33,-1.27,-25.32
+unseen_tdlE_10mps,lmmse_practical_cfo,2.67,ok,0.62,15.38,0.00,0.00,-0.65,-13.83
+unseen_tdlE_10mps,neural,2.06,ok,0.01,0.21,-0.61,-13.14,-1.26,-25.16
+unseen_tdlE_10mps,hybrid,2.89,ok,0.84,21.24,0.22,5.08,-0.43,-9.46
