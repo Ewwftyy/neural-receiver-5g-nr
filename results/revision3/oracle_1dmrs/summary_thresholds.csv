@@ -1,0 +1,15 @@
+scenario,receiver,ebno_db_at_10pct_bler
+oracle_onedmrs_30mps,dd_genie,5.37
+oracle_onedmrs_30mps,dd_oracle_genie,2.03
+oracle_onedmrs_30mps,dd_practical_cfo,6.48
+oracle_onedmrs_30mps,lmmse_empirical,9.36
+oracle_onedmrs_30mps,lmmse_practical_cfo,not reached
+oracle_onedmrs_30mps,ls_lin,not reached
+oracle_onedmrs_30mps,perfect_csi,2.07
+oracle_onedmrs_3mps,dd_genie,2.12
+oracle_onedmrs_3mps,dd_oracle_genie,1.83
+oracle_onedmrs_3mps,dd_practical_cfo,2.15
+oracle_onedmrs_3mps,lmmse_empirical,2.20
+oracle_onedmrs_3mps,lmmse_practical_cfo,2.22
+oracle_onedmrs_3mps,ls_lin,2.88
+oracle_onedmrs_3mps,perfect_csi,1.86

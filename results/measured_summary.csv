@@ -1,0 +1,13 @@
+scenario,receiver,ebno_db_at_target,status,gap_vs_genie_db,extra_power_vs_genie_pct,gap_vs_practical_db,extra_power_vs_practical_pct,gap_vs_ls_db,extra_power_vs_ls_pct
+measured_inrange_clean,ls_lin_cfo,3.07,ok,0.84,21.20,0.77,19.34,0.00,0.00
+measured_inrange_clean,lmmse_empirical_cfo,2.23,ok,0.00,0.00,-0.07,-1.54,-0.84,-17.49
+measured_inrange_clean,lmmse_practical_cfo,2.30,ok,0.07,1.56,0.00,0.00,-0.77,-16.21
+measured_inrange_clean,perfect_csi,2.11,ok,-0.13,-2.84,-0.19,-4.33,-0.96,-19.84
+measured_inrange_clean,neural,2.41,ok,0.18,4.21,0.11,2.61,-0.66,-14.02
+measured_inrange_clean,hybrid,2.43,ok,0.20,4.69,0.13,3.08,-0.64,-13.63
+measured_inrange_impaired,ls_lin_cfo,3.13,ok,0.85,21.62,0.79,19.93,0.00,0.00
+measured_inrange_impaired,lmmse_empirical_cfo,2.28,ok,0.00,0.00,-0.06,-1.38,-0.85,-17.78
+measured_inrange_impaired,lmmse_practical_cfo,2.34,ok,0.06,1.40,0.00,0.00,-0.79,-16.62
+measured_inrange_impaired,perfect_csi,nan,never reached target in tested range,nan,nan,nan,nan,nan,nan
+measured_inrange_impaired,neural,2.45,ok,0.17,3.98,0.11,2.54,-0.68,-14.50
+measured_inrange_impaired,hybrid,2.50,ok,0.22,5.25,0.16,3.79,-0.63,-13.46

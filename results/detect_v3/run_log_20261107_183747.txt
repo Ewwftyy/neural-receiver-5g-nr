@@ -1,0 +1,90 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261107183747
+Username: LAPUTOP\Efty Al Rabby
+RunAs User: LAPUTOP\Efty Al Rabby
+Configuration Name: 
+Machine: LAPUTOP (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\run_detect_v3.ps1
+Process ID: 36816
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+sanity: independent [0.83325 0.531  ], correlated [0.84175 0.531  ], slot correlation 0.018 vs 0.996 (theory 0.997) -> PASS
+corr_main: rep 1/20 done
+corr_main: rep 2/20 done
+corr_main: rep 3/20 done
+corr_main: rep 4/20 done
+corr_main: rep 5/20 done
+corr_main: rep 6/20 done
+corr_main: rep 7/20 done
+corr_main: rep 8/20 done
+corr_main: rep 9/20 done
+corr_main: rep 10/20 done
+corr_main: rep 11/20 done
+corr_main: rep 12/20 done
+corr_main: rep 13/20 done
+corr_main: rep 14/20 done
+corr_main: rep 15/20 done
+corr_main: rep 16/20 done
+corr_main: rep 17/20 done
+corr_main: rep 18/20 done
+corr_main: rep 19/20 done
+corr_main: rep 20/20 done
+wrote ../results/detect_v3\streams_corr_main.csv
+corr_close: rep 1/20 done
+corr_close: rep 2/20 done
+corr_close: rep 3/20 done
+corr_close: rep 4/20 done
+corr_close: rep 5/20 done
+corr_close: rep 6/20 done
+corr_close: rep 7/20 done
+corr_close: rep 8/20 done
+corr_close: rep 9/20 done
+corr_close: rep 10/20 done
+corr_close: rep 11/20 done
+corr_close: rep 12/20 done
+corr_close: rep 13/20 done
+corr_close: rep 14/20 done
+corr_close: rep 15/20 done
+corr_close: rep 16/20 done
+corr_close: rep 17/20 done
+corr_close: rep 18/20 done
+corr_close: rep 19/20 done
+corr_close: rep 20/20 done
+wrote ../results/detect_v3\streams_corr_close.csv
+mismatch: rep 1/20 done
+mismatch: rep 2/20 done
+mismatch: rep 3/20 done
+mismatch: rep 4/20 done
+mismatch: rep 5/20 done
+mismatch: rep 6/20 done
+mismatch: rep 7/20 done
+mismatch: rep 8/20 done
+mismatch: rep 9/20 done
+mismatch: rep 10/20 done
+mismatch: rep 11/20 done
+mismatch: rep 12/20 done
+mismatch: rep 13/20 done
+mismatch: rep 14/20 done
+mismatch: rep 15/20 done
+mismatch: rep 16/20 done
+mismatch: rep 17/20 done
+mismatch: rep 18/20 done
+mismatch: rep 19/20 done
+mismatch: rep 20/20 done
+wrote ../results/detect_v3\streams_mismatch.csv
+corr_long: rep 1/2 done
+corr_long: rep 2/2 done
+wrote ../results/detect_v3\streams_corr_long.csv
+wrote ../results/detect_v3\v3_summary.csv
+**********************
+Windows PowerShell transcript end
+End time: 20261107201944
+**********************

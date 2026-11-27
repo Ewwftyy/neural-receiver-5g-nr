@@ -1,0 +1,13 @@
+scenario,receiver,ebno_db_at_10pct_bler
+measured_distributed_inrange_clean,ls_lin_cfo,3.14
+measured_distributed_inrange_clean,lmmse_empirical_cfo,2.30
+measured_distributed_inrange_clean,lmmse_practical_cfo,2.37
+measured_distributed_inrange_clean,neural,2.53
+measured_distributed_inrange_clean,hybrid,2.56
+measured_distributed_inrange_clean,perfect_csi,2.16
+measured_distributed_inrange_impaired,ls_lin_cfo,3.17
+measured_distributed_inrange_impaired,lmmse_empirical_cfo,2.34
+measured_distributed_inrange_impaired,lmmse_practical_cfo,2.41
+measured_distributed_inrange_impaired,neural,2.52
+measured_distributed_inrange_impaired,hybrid,2.57
+measured_distributed_inrange_impaired,perfect_csi,nan

@@ -1,0 +1,29 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261109005209
+Username: LAPUTOP\Efty Al Rabby
+RunAs User: LAPUTOP\Efty Al Rabby
+Configuration Name: 
+Machine: LAPUTOP (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\run_detect_v5.ps1
+Process ID: 40148
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+screen: rep 1/4 done
+screen: rep 2/4 done
+screen: rep 3/4 done
+screen: rep 4/4 done
+wrote ../results/detect_v5\screen_raw.csv
+0 of 54 conditions lost; wrote ../results/detect_v5/screen_summary.csv
+screen found no lost condition; nothing to confirm
+**********************
+Windows PowerShell transcript end
+End time: 20261109010417
+**********************

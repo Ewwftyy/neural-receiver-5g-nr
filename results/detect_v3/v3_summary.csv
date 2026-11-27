@@ -1,0 +1,17 @@
+fallback,criterion,passed,evidence
+LS,"lost runs caught within 1 s (>= 95%, none early)",NO,"94/100 caught, 0 early"
+LS,no alarm in any fine run,yes,0/372 fine runs alarmed
+LS,in-competence fallback-only rate <= 1e-4 (95% upper),yes,"73 in 2640000 slots, upper 3.48e-05"
+LS,median / 90th pct delay (ms),,230 / 492
+LS,tie runs alarmed,,71/140
+LS,burstiness: variance/mean of event counts per 100-shadow window (1 = Poisson),,1.00 over 1788 windows
+LS,empirical share of fine windows reaching the alarm count,,0.00e+00
+LS,projected false alarms per hour (Poisson upper bound),,0.0050
+practical LMMSE,"lost runs caught within 1 s (>= 95%, none early)",yes,"22/22 caught, 0 early"
+practical LMMSE,no alarm in any fine run,NO,3/450 fine runs alarmed
+practical LMMSE,in-competence fallback-only rate <= 1e-4 (95% upper),NO,"2610 in 2740000 slots, upper 9.90e-04"
+practical LMMSE,median / 90th pct delay (ms),,152 / 404
+practical LMMSE,tie runs alarmed,,21/140
+practical LMMSE,burstiness: variance/mean of event counts per 100-shadow window (1 = Poisson),,1.22 over 1910 windows
+practical LMMSE,empirical share of fine windows reaching the alarm count,,1.57e-03
+practical LMMSE,projected false alarms per hour (Poisson upper bound),,108.0646

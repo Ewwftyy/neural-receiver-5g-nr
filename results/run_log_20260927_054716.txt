@@ -1,0 +1,108 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20260927054716
+Username: LAPUTOP\Efty Al Rabby
+RunAs User: LAPUTOP\Efty Al Rabby
+Configuration Name: 
+Machine: LAPUTOP (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File D:\Research\NRX\nrx_project\run_all.ps1
+Process ID: 21708
+PSVersion: 5.1.26100.9549
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9549
+BuildVersion: 10.0.26100.9549
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+======================================================================
+[05:47:17] START  Convert measured channels (co-located antennas 58,12)
+======================================================================
+
+[05:47:32] OK  Convert measured channels (co-located antennas 58,12)  (0.3 min)
+
+======================================================================
+[05:47:32] START  Check converted channels (co-located)
+======================================================================
+
+[05:47:35] OK  Check converted channels (co-located)  (0 min)
+
+======================================================================
+[05:47:35] START  Split measured channels (co-located antennas)
+======================================================================
+
+[05:47:35] OK  Split measured channels (co-located antennas)  (0 min)
+
+======================================================================
+[05:47:35] START  Evaluate on measured channels (co-located)
+======================================================================
+
+[05:54:35] OK  Evaluate on measured channels (co-located)  (7 min)
+
+======================================================================
+[05:54:35] START  Summarize measured (co-located)
+======================================================================
+
+[05:54:36] OK  Summarize measured (co-located)  (0 min)
+
+======================================================================
+[05:54:36] START  Plot measured (co-located)
+======================================================================
+
+[05:54:37] OK  Plot measured (co-located)  (0 min)
+
+======================================================================
+[05:54:37] START  Convert measured channels (distributed antennas 58,26)
+======================================================================
+
+[05:54:40] OK  Convert measured channels (distributed antennas 58,26)  (0 min)
+
+======================================================================
+[05:54:40] START  Split measured channels (distributed)
+======================================================================
+
+[05:54:40] OK  Split measured channels (distributed)  (0 min)
+
+======================================================================
+[05:54:40] START  Evaluate on measured channels (distributed)
+======================================================================
+
+[06:01:20] OK  Evaluate on measured channels (distributed)  (6.7 min)
+
+======================================================================
+[06:01:20] START  Summarize measured (distributed)
+======================================================================
+
+[06:01:21] OK  Summarize measured (distributed)  (0 min)
+
+======================================================================
+[06:01:21] START  Plot measured (distributed)
+======================================================================
+
+[06:01:22] OK  Plot measured (distributed)  (0 min)
+
+======================================================================
+FINISHED in 14.1 minutes
+
+Step                                                   Status Minutes
+----                                                   ------ -------
+Convert measured channels (co-located antennas 58,12)  OK         0.3
+Check converted channels (co-located)                  OK           0
+Split measured channels (co-located antennas)          OK           0
+Evaluate on measured channels (co-located)             OK           7
+Summarize measured (co-located)                        OK           0
+Plot measured (co-located)                             OK           0
+Convert measured channels (distributed antennas 58,26) OK           0
+Split measured channels (distributed)                  OK           0
+Evaluate on measured channels (distributed)            OK         6.7
+Summarize measured (distributed)                       OK           0
+Plot measured (distributed)                            OK           0
+
+
+Log saved to: D:\Research\NRX\nrx_project\results\run_log_20260927_054716.txt
+**********************
+Windows PowerShell transcript end
+End time: 20260927060122
+**********************

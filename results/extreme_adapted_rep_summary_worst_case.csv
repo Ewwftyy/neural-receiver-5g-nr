@@ -1,0 +1,5 @@
+receiver,worst_gap_vs_genie_db,worst_gap_vs_practical_db,worst_gap_vs_ls_db
+lmmse_empirical_cfo,0.00,0.05,0.07
+lmmse_practical_cfo,never reached,0.00,never reached
+ls_lin_cfo,4.33,-0.01,0.00
+neural,-0.97,-3.05,-2.69

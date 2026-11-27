@@ -1,0 +1,122 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261010105500
+Username: LAPUTOP\Efty Al Rabby
+RunAs User: LAPUTOP\Efty Al Rabby
+Configuration Name: 
+Machine: LAPUTOP (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\run_followup2.ps1
+Process ID: 25488
+PSVersion: 5.1.26100.9549
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9549
+BuildVersion: 10.0.26100.9549
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+======================================================================
+[10:55:00] START  Forgetting check: adapted model on the original speed/delay sweep
+======================================================================
+
+[11:23:01] OK  Forgetting check: adapted model on the original speed/delay sweep  (28 min)
+
+======================================================================
+[11:23:01] START  Forgetting check: adapted model on the extreme conditions
+======================================================================
+
+[11:33:56] OK  Forgetting check: adapted model on the extreme conditions  (10.9 min)
+
+======================================================================
+[11:33:56] START  Summarize adapted sweep
+======================================================================
+
+[11:33:57] OK  Summarize adapted sweep  (0 min)
+
+======================================================================
+[11:33:57] START  Summarize adapted extreme
+======================================================================
+
+[11:33:58] OK  Summarize adapted extreme  (0 min)
+
+======================================================================
+[11:33:58] START  Adaptation speed: evaluate every 640 slots
+======================================================================
+
+[11:37:15] OK  Adaptation speed: evaluate every 640 slots  (3.3 min)
+
+======================================================================
+[11:37:15] START  Hard point 4 dB: CRC-gated
+======================================================================
+
+[11:44:34] OK  Hard point 4 dB: CRC-gated  (7.3 min)
+
+======================================================================
+[11:44:34] START  Hard point 4 dB: no CRC gate
+======================================================================
+
+[11:51:43] OK  Hard point 4 dB: no CRC gate  (7.1 min)
+
+======================================================================
+[11:51:43] START  Hard point 4 dB: true labels
+======================================================================
+
+[11:58:45] OK  Hard point 4 dB: true labels  (7 min)
+
+======================================================================
+[11:58:45] START  High Doppler 30-60 m/s: CRC-gated
+======================================================================
+
+[12:05:12] OK  High Doppler 30-60 m/s: CRC-gated  (6.5 min)
+
+======================================================================
+[12:05:12] START  High Doppler 30-60 m/s: no CRC gate
+======================================================================
+
+[12:11:37] OK  High Doppler 30-60 m/s: no CRC gate  (6.4 min)
+
+======================================================================
+[12:11:38] START  High Doppler 30-60 m/s: true labels
+======================================================================
+
+[12:17:56] OK  High Doppler 30-60 m/s: true labels  (6.3 min)
+
+======================================================================
+[12:17:56] START  Forgetting check: Doppler-adapted model on the original sweep
+======================================================================
+
+[12:44:26] OK  Forgetting check: Doppler-adapted model on the original sweep  (26.5 min)
+
+======================================================================
+[12:44:26] START  Summarize Doppler-adapted sweep
+======================================================================
+
+[12:44:27] OK  Summarize Doppler-adapted sweep  (0 min)
+
+======================================================================
+FINISHED in 109.4 minutes
+
+Step                                                              Status Minutes
+----                                                              ------ -------
+Forgetting check: adapted model on the original speed/delay sweep OK          28
+Forgetting check: adapted model on the extreme conditions         OK        10.9
+Summarize adapted sweep                                           OK           0
+Summarize adapted extreme                                         OK           0
+Adaptation speed: evaluate every 640 slots                        OK         3.3
+Hard point 4 dB: CRC-gated                                        OK         7.3
+Hard point 4 dB: no CRC gate                                      OK         7.1
+Hard point 4 dB: true labels                                      OK           7
+High Doppler 30-60 m/s: CRC-gated                                 OK         6.5
+High Doppler 30-60 m/s: no CRC gate                               OK         6.4
+High Doppler 30-60 m/s: true labels                               OK         6.3
+Forgetting check: Doppler-adapted model on the original sweep     OK        26.5
+Summarize Doppler-adapted sweep                                   OK           0
+
+
+Log saved to: D:\Research\NRX\nrx_project\results\run_log_20261010_105500.txt
+**********************
+Windows PowerShell transcript end
+End time: 20261010124427
+**********************

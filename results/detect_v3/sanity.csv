@@ -1,0 +1,5 @@
+channel,neural_pass,ls_pass,slot_to_slot_correlation
+independent,0.8333,0.5310,0.018
+correlated,0.8417,0.5310,0.996
+"theory (Jakes, 3 m/s, one slot apart)",,,0.997
+check_passed,yes,,

@@ -1,0 +1,77 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261108232808
+Username: LAPUTOP\Efty Al Rabby
+RunAs User: LAPUTOP\Efty Al Rabby
+Configuration Name: 
+Machine: LAPUTOP (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\run_detect_v4.ps1
+Process ID: 24276
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+dichasus: rep 1/10 done
+dichasus: rep 2/10 done
+dichasus: rep 3/10 done
+dichasus: rep 4/10 done
+dichasus: rep 5/10 done
+dichasus: rep 6/10 done
+dichasus: rep 7/10 done
+dichasus: rep 8/10 done
+dichasus: rep 9/10 done
+dichasus: rep 10/10 done
+wrote ../results/detect_v4\streams_dichasus.csv
+hybrid: rep 1/10 done
+hybrid: rep 2/10 done
+hybrid: rep 3/10 done
+hybrid: rep 4/10 done
+hybrid: rep 5/10 done
+hybrid: rep 6/10 done
+hybrid: rep 7/10 done
+hybrid: rep 8/10 done
+hybrid: rep 9/10 done
+hybrid: rep 10/10 done
+wrote ../results/detect_v4\streams_hybrid.csv
+impair: rep 1/10 done
+impair: rep 2/10 done
+impair: rep 3/10 done
+impair: rep 4/10 done
+impair: rep 5/10 done
+impair: rep 6/10 done
+impair: rep 7/10 done
+impair: rep 8/10 done
+impair: rep 9/10 done
+impair: rep 10/10 done
+wrote ../results/detect_v4\streams_impair.csv
+after3s: rep 1/20 done
+after3s: rep 2/20 done
+after3s: rep 3/20 done
+after3s: rep 4/20 done
+after3s: rep 5/20 done
+after3s: rep 6/20 done
+after3s: rep 7/20 done
+after3s: rep 8/20 done
+after3s: rep 9/20 done
+after3s: rep 10/20 done
+after3s: rep 11/20 done
+after3s: rep 12/20 done
+after3s: rep 13/20 done
+after3s: rep 14/20 done
+after3s: rep 15/20 done
+after3s: rep 16/20 done
+after3s: rep 17/20 done
+after3s: rep 18/20 done
+after3s: rep 19/20 done
+after3s: rep 20/20 done
+wrote ../results/detect_v4\streams_after3s.csv
+wrote ../results/detect_v4\v4_rule.csv
+**********************
+Windows PowerShell transcript end
+End time: 20261109004412
+**********************

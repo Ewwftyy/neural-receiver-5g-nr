@@ -1,0 +1,17 @@
+scenario,receiver,ebno_db_at_10pct_bler
+speed60_clean,dd_genie,3.25
+speed60_clean,dd_genie_cfo,4.66
+speed60_clean,hy_narrow_s42,6.43
+speed60_clean,lmmse_empirical,3.40
+speed60_clean,lmmse_empirical_cfo,6.38
+speed60_clean,ls_lin,4.18
+speed60_clean,ls_lin_cfo,8.30
+speed60_clean,nn100_narrow_s42,6.46
+speed60_impaired,dd_genie,4.01
+speed60_impaired,dd_genie_cfo,4.91
+speed60_impaired,hy_narrow_s42,6.69
+speed60_impaired,lmmse_empirical,4.81
+speed60_impaired,lmmse_empirical_cfo,5.98
+speed60_impaired,ls_lin,5.76
+speed60_impaired,ls_lin_cfo,8.94
+speed60_impaired,nn100_narrow_s42,5.95

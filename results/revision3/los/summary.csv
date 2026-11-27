@@ -1,0 +1,5 @@
+scenario,group,seeds_reached,seeds_total,mean_db,ci95_db,min_db,max_db,gap_to_LS_mean_db,gap_to_LS_ci95_db,gap_to_genie_LMMSE_mean_db,gap_to_genie_LMMSE_ci95_db,gap_to_genie_DD_mean_db,gap_to_genie_DD_ci95_db,gap_to_best_practical_mean_db,gap_to_best_practical_ci95_db
+los_tdlD_30mps_clean,lmmse_empirical_cfo,1,1,2.46,,,,,,,,,,,
+los_tdlD_30mps_clean,lmmse_nominal,1,1,2.45,,,,,,,,,,,
+los_tdlD_30mps_clean,lmmse_nominal_cfo,1,1,2.63,,,,,,,,,,,
+los_tdlD_30mps_clean,ls_lin_cfo,1,1,3.10,,,,,,,,,,,

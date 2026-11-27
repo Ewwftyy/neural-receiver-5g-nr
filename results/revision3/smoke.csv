@@ -1,0 +1,7 @@
+scenario,receiver,ebno_db,bler,ber,block_errors,blocks,bler_ci_low,bler_ci_high
+delay_tdlC_2000ns,ls_lin_cfo,10.0,0.0,0.0,0,16,0.0,0.19361341827271994
+delay_tdlC_2000ns,lmmse_practical_cfo,10.0,0.1875,0.01129578025477707,3,16,0.06591478773586765,0.4300935986845823
+delay_tdlC_2000ns,lmmse_empirical_cfo,10.0,0.0,0.0,0,16,0.0,0.19361341827271994
+delay_tdlC_2000ns,dd_practical_cfo,10.0,0.0625,0.009554140127388535,1,16,0.01111905730833121,0.2832926836802987
+delay_tdlC_2000ns,dd_genie_cfo,10.0,0.0,0.0,0,16,0.0,0.19361341827271994
+delay_tdlC_2000ns,nn100_narrow_s42,10.0,0.0,0.0,0,16,0.0,0.19361341827271994

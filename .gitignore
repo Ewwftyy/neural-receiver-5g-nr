@@ -21,3 +21,14 @@ tmp/
 Thumbs.db
 .vscode/
 .idea/
+
+# Run-4 block-error flags are small and are the raw data for the paired tests: keep them
+!results/revision4/**/*.npz
+
+# Unpublished manuscripts stay private until submission or acceptance
+paper/
+
+# Raw detector streams (hundreds of MB, regenerable with run_detect*.ps1)
+results/detect*/streams*.csv
+results/detect_v5/screen_raw.csv
+results/*.tgz

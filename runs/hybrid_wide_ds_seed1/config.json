@@ -1,0 +1,218 @@
+{
+  "system": {
+    "carrier_frequency": 3500000000.0,
+    "subcarrier_spacing": 30,
+    "n_size_grid": 4,
+    "num_rx_ant": 2,
+    "mcs_index": 14,
+    "mcs_table": 1,
+    "dmrs_config_type": 1,
+    "dmrs_length": 1,
+    "dmrs_additional_position": 1,
+    "num_cdm_groups_without_data": 2
+  },
+  "train_scenario": {
+    "name": "train",
+    "kind": "tdl",
+    "tdl_models": [
+      "A",
+      "B",
+      "C"
+    ],
+    "delay_spread_ns": [
+      30,
+      1000
+    ],
+    "speed_mps": [
+      0,
+      15
+    ],
+    "npz_path": null,
+    "impairments": {
+      "p_cfo": 0.5,
+      "cfo_max": 0.02,
+      "p_iq": 0.5,
+      "iq_gain_db_max": 1.0,
+      "iq_phase_deg_max": 5.0,
+      "p_clip": 0.5,
+      "clip_ratio_db_range": [
+        5.0,
+        10.0
+      ],
+      "p_phase_noise": 0.0,
+      "phase_noise_std_deg": 0.0
+    }
+  },
+  "eval_scenarios": [
+    {
+      "name": "clean_in_distribution",
+      "kind": "tdl",
+      "tdl_models": [
+        "C"
+      ],
+      "delay_spread_ns": [
+        100,
+        100
+      ],
+      "speed_mps": [
+        3,
+        3
+      ],
+      "npz_path": null,
+      "impairments": {
+        "p_cfo": 0.0,
+        "cfo_max": 0.0,
+        "p_iq": 0.0,
+        "iq_gain_db_max": 0.0,
+        "iq_phase_deg_max": 0.0,
+        "p_clip": 0.0,
+        "clip_ratio_db_range": [
+          6.0,
+          10.0
+        ],
+        "p_phase_noise": 0.0,
+        "phase_noise_std_deg": 0.0
+      }
+    },
+    {
+      "name": "impaired_in_distribution",
+      "kind": "tdl",
+      "tdl_models": [
+        "C"
+      ],
+      "delay_spread_ns": [
+        100,
+        100
+      ],
+      "speed_mps": [
+        3,
+        3
+      ],
+      "npz_path": null,
+      "impairments": {
+        "p_cfo": 1.0,
+        "cfo_max": 0.02,
+        "p_iq": 1.0,
+        "iq_gain_db_max": 1.0,
+        "iq_phase_deg_max": 5.0,
+        "p_clip": 1.0,
+        "clip_ratio_db_range": [
+          6.0,
+          8.0
+        ],
+        "p_phase_noise": 0.0,
+        "phase_noise_std_deg": 0.0
+      }
+    },
+    {
+      "name": "unseen_los_high_speed",
+      "kind": "tdl",
+      "tdl_models": [
+        "D"
+      ],
+      "delay_spread_ns": [
+        300,
+        300
+      ],
+      "speed_mps": [
+        30,
+        30
+      ],
+      "npz_path": null,
+      "impairments": {
+        "p_cfo": 1.0,
+        "cfo_max": 0.02,
+        "p_iq": 1.0,
+        "iq_gain_db_max": 1.0,
+        "iq_phase_deg_max": 5.0,
+        "p_clip": 0.0,
+        "clip_ratio_db_range": [
+          6.0,
+          10.0
+        ],
+        "p_phase_noise": 0.0,
+        "phase_noise_std_deg": 0.0
+      }
+    },
+    {
+      "name": "unseen_strong_impairments",
+      "kind": "tdl",
+      "tdl_models": [
+        "B"
+      ],
+      "delay_spread_ns": [
+        200,
+        200
+      ],
+      "speed_mps": [
+        10,
+        10
+      ],
+      "npz_path": null,
+      "impairments": {
+        "p_cfo": 1.0,
+        "cfo_max": 0.04,
+        "p_iq": 1.0,
+        "iq_gain_db_max": 2.0,
+        "iq_phase_deg_max": 10.0,
+        "p_clip": 1.0,
+        "clip_ratio_db_range": [
+          3.0,
+          5.0
+        ],
+        "p_phase_noise": 0.0,
+        "phase_noise_std_deg": 0.0
+      }
+    }
+  ],
+  "model": {
+    "name": "hybrid",
+    "width": 32,
+    "cfo_compensation": true,
+    "dilations": [
+      1,
+      2,
+      3,
+      1
+    ]
+  },
+  "train": {
+    "steps": 100000,
+    "batch_size": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "ebno_db_range": [
+      -2.0,
+      14.0
+    ],
+    "val_every": 500,
+    "val_batches": 8,
+    "grad_clip": 1.0,
+    "amp": true,
+    "seed": 1
+  },
+  "eval": {
+    "ebno_db": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14
+    ],
+    "batch_size": 128,
+    "min_block_errors": 100,
+    "max_blocks": 20000,
+    "receivers": [
+      "ls_lin",
+      "ls_lin_cfo",
+      "lmmse_nominal",
+      "lmmse_nominal_cfo",
+      "perfect_csi",
+      "neural",
+      "hybrid"
+    ]
+  }
+}

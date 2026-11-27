@@ -1,0 +1,206 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261009203428
+Username: LAPUTOP\Efty Al Rabby
+RunAs User: LAPUTOP\Efty Al Rabby
+Configuration Name: 
+Machine: LAPUTOP (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\run_followup.ps1
+Process ID: 23024
+PSVersion: 5.1.26100.9549
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9549
+BuildVersion: 10.0.26100.9549
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+======================================================================
+[20:34:28] START  Adapt: CRC-gated (the deployable scheme)
+======================================================================
+
+[20:38:36] OK  Adapt: CRC-gated (the deployable scheme)  (4.1 min)
+
+======================================================================
+[20:38:36] START  Adapt: no CRC gate (shows what the gate buys)
+======================================================================
+
+[20:43:23] OK  Adapt: no CRC gate (shows what the gate buys)  (4.8 min)
+
+======================================================================
+[20:43:23] START  Adapt: true labels (upper bound)
+======================================================================
+
+[20:48:08] OK  Adapt: true labels (upper bound)  (4.8 min)
+
+======================================================================
+[20:48:08] START  Generate matched DMRS configs
+======================================================================
+
+[20:48:08] OK  Generate matched DMRS configs  (0 min)
+
+======================================================================
+[20:48:08] START  Train neural, 1 DMRS, 100k steps
+======================================================================
+
+[22:06:41] OK  Train neural, 1 DMRS, 100k steps  (78.5 min)
+
+======================================================================
+[22:06:41] START  Train hybrid, 1 DMRS, 100k steps
+======================================================================
+
+[23:28:04] OK  Train hybrid, 1 DMRS, 100k steps  (81.4 min)
+
+======================================================================
+[23:28:04] START  Train neural, 2 DMRS, 100k steps
+======================================================================
+
+[01:03:34] OK  Train neural, 2 DMRS, 100k steps  (95.5 min)
+
+======================================================================
+[01:03:34] START  Train neural, 3 DMRS, 100k steps
+======================================================================
+
+[02:39:46] OK  Train neural, 3 DMRS, 100k steps  (96.2 min)
+
+======================================================================
+[02:39:46] START  Train hybrid, 3 DMRS, 100k steps
+======================================================================
+
+[04:01:12] OK  Train hybrid, 3 DMRS, 100k steps  (81.4 min)
+
+======================================================================
+[04:01:12] START  Train neural, 4 DMRS, 100k steps
+======================================================================
+
+[05:36:43] OK  Train neural, 4 DMRS, 100k steps  (95.5 min)
+
+======================================================================
+[05:36:43] START  Train hybrid, 4 DMRS, 100k steps
+======================================================================
+
+[06:57:23] OK  Train hybrid, 4 DMRS, 100k steps  (80.7 min)
+
+======================================================================
+[06:57:23] START  Link budget, 1 DMRS
+======================================================================
+
+[06:57:29] OK  Link budget, 1 DMRS  (0.1 min)
+
+======================================================================
+[06:57:29] START  Link budget, 2 DMRS
+======================================================================
+
+[06:57:34] OK  Link budget, 2 DMRS  (0.1 min)
+
+======================================================================
+[06:57:34] START  Link budget, 3 DMRS
+======================================================================
+
+[06:57:40] OK  Link budget, 3 DMRS  (0.1 min)
+
+======================================================================
+[06:57:40] START  Link budget, 4 DMRS
+======================================================================
+
+[06:57:45] OK  Link budget, 4 DMRS  (0.1 min)
+
+======================================================================
+[06:57:45] START  Evaluate 1 DMRS, no CFO
+======================================================================
+
+[07:27:02] OK  Evaluate 1 DMRS, no CFO  (29.3 min)
+
+======================================================================
+[07:27:02] START  Evaluate 2 DMRS, no CFO
+======================================================================
+
+[07:58:50] OK  Evaluate 2 DMRS, no CFO  (31.8 min)
+
+======================================================================
+[07:58:50] START  Evaluate 3 DMRS, no CFO
+======================================================================
+
+[08:28:44] OK  Evaluate 3 DMRS, no CFO  (29.9 min)
+
+======================================================================
+[08:28:44] START  Evaluate 4 DMRS, no CFO
+======================================================================
+
+[08:58:37] OK  Evaluate 4 DMRS, no CFO  (29.9 min)
+
+======================================================================
+[08:58:37] START  Throughput analysis, no CFO
+======================================================================
+
+[08:58:39] OK  Throughput analysis, no CFO  (0 min)
+
+======================================================================
+[08:58:39] START  Evaluate 1 DMRS, with CFO
+======================================================================
+
+[09:09:54] OK  Evaluate 1 DMRS, with CFO  (11.3 min)
+
+======================================================================
+[09:09:54] START  Evaluate 2 DMRS, with CFO
+======================================================================
+
+[09:41:43] OK  Evaluate 2 DMRS, with CFO  (31.8 min)
+
+======================================================================
+[09:41:43] START  Evaluate 3 DMRS, with CFO
+======================================================================
+
+[10:11:42] OK  Evaluate 3 DMRS, with CFO  (30 min)
+
+======================================================================
+[10:11:42] START  Evaluate 4 DMRS, with CFO
+======================================================================
+
+[10:41:22] OK  Evaluate 4 DMRS, with CFO  (29.7 min)
+
+======================================================================
+[10:41:22] START  Throughput analysis, with CFO
+======================================================================
+
+[10:41:23] OK  Throughput analysis, with CFO  (0 min)
+
+======================================================================
+FINISHED in 846.9 minutes
+
+Step                                          Status Minutes
+----                                          ------ -------
+Adapt: CRC-gated (the deployable scheme)      OK         4.1
+Adapt: no CRC gate (shows what the gate buys) OK         4.8
+Adapt: true labels (upper bound)              OK         4.8
+Generate matched DMRS configs                 OK           0
+Train neural, 1 DMRS, 100k steps              OK        78.5
+Train hybrid, 1 DMRS, 100k steps              OK        81.4
+Train neural, 2 DMRS, 100k steps              OK        95.5
+Train neural, 3 DMRS, 100k steps              OK        96.2
+Train hybrid, 3 DMRS, 100k steps              OK        81.4
+Train neural, 4 DMRS, 100k steps              OK        95.5
+Train hybrid, 4 DMRS, 100k steps              OK        80.7
+Link budget, 1 DMRS                           OK         0.1
+Link budget, 2 DMRS                           OK         0.1
+Link budget, 3 DMRS                           OK         0.1
+Link budget, 4 DMRS                           OK         0.1
+Evaluate 1 DMRS, no CFO                       OK        29.3
+Evaluate 2 DMRS, no CFO                       OK        31.8
+Evaluate 3 DMRS, no CFO                       OK        29.9
+Evaluate 4 DMRS, no CFO                       OK        29.9
+Throughput analysis, no CFO                   OK           0
+Evaluate 1 DMRS, with CFO                     OK        11.3
+Evaluate 2 DMRS, with CFO                     OK        31.8
+Evaluate 3 DMRS, with CFO                     OK          30
+Evaluate 4 DMRS, with CFO                     OK        29.7
+Throughput analysis, with CFO                 OK           0
+
+
+Log saved to: D:\Research\NRX\nrx_project\results\run_log_20261009_203428.txt
+**********************
+Windows PowerShell transcript end
+End time: 20261010104123
+**********************

@@ -1,0 +1,9 @@
+scenario,receiver,narrow_mean_db,wide_mean_db,wide_minus_narrow_db,std_error_db
+delay_tdlC_100ns,neural,2.51,2.54,0.02,0.01
+delay_tdlC_100ns,hybrid,2.58,2.60,0.02,0.01
+delay_tdlC_1000ns,neural,5.79,4.12,-1.67,0.02
+delay_tdlC_1000ns,hybrid,5.09,4.11,-0.99,0.01
+delay_tdlC_1500ns,neural,8.02,4.76,-3.26,0.06
+delay_tdlC_1500ns,hybrid,5.77,4.75,-1.01,0.02
+delay_tdlC_2000ns,neural,12.72,5.35,-7.37,0.29
+delay_tdlC_2000ns,hybrid,7.05,5.42,-1.63,0.14

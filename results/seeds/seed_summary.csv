@@ -1,0 +1,17 @@
+range,scenario,receiver,seeds_used,never_reached,mean_gap_db,std_db,min_db,max_db,per_seed_db
+narrow,delay_tdlC_100ns,hybrid,4,0,0.12,0.01,0.12,0.14,s1=0.12; s2=0.12; s3=0.12; s42=0.14
+narrow,delay_tdlC_100ns,neural,4,0,0.06,0.01,0.05,0.07,s1=0.07; s2=0.05; s3=0.06; s42=0.05
+narrow,delay_tdlC_1000ns,hybrid,4,0,0.89,0.02,0.87,0.91,s1=0.90; s2=0.87; s3=0.91; s42=0.88
+narrow,delay_tdlC_1000ns,neural,4,0,1.58,0.03,1.54,1.62,s1=1.54; s2=1.57; s3=1.62; s42=1.60
+narrow,delay_tdlC_1500ns,hybrid,4,0,0.09,0.02,0.07,0.12,s1=0.07; s2=0.08; s3=0.11; s42=0.12
+narrow,delay_tdlC_1500ns,neural,4,0,2.35,0.11,2.24,2.49,s1=2.39; s2=2.28; s3=2.49; s42=2.24
+narrow,delay_tdlC_2000ns,hybrid,4,0,0.72,0.26,0.42,1.01,s1=0.60; s2=0.42; s3=0.83; s42=1.01
+narrow,delay_tdlC_2000ns,neural,4,0,6.39,0.57,5.78,6.89,s1=5.78; s2=6.86; s3=6.89; s42=6.02
+wide,delay_tdlC_100ns,hybrid,4,0,0.14,0.00,0.14,0.15,s1=0.14; s2=0.14; s3=0.14; s42=0.15
+wide,delay_tdlC_100ns,neural,4,0,0.08,0.01,0.07,0.09,s1=0.08; s2=0.08; s3=0.07; s42=0.09
+wide,delay_tdlC_1000ns,hybrid,4,0,-0.13,0.01,-0.14,-0.12,s1=-0.12; s2=-0.14; s3=-0.12; s42=-0.12
+wide,delay_tdlC_1000ns,neural,4,0,-0.12,0.02,-0.14,-0.10,s1=-0.12; s2=-0.10; s3=-0.14; s42=-0.11
+wide,delay_tdlC_1500ns,hybrid,4,0,-0.78,0.08,-0.85,-0.68,s1=-0.68; s2=-0.85; s3=-0.75; s42=-0.83
+wide,delay_tdlC_1500ns,neural,4,0,-0.77,0.08,-0.86,-0.69,s1=-0.69; s2=-0.86; s3=-0.72; s42=-0.81
+wide,delay_tdlC_2000ns,hybrid,4,0,-0.92,0.16,-1.08,-0.73,s1=-1.08; s2=-0.73; s3=-1.01; s42=-0.85
+wide,delay_tdlC_2000ns,neural,4,0,-0.98,0.12,-1.09,-0.85,s1=-1.08; s2=-0.91; s3=-1.09; s42=-0.85

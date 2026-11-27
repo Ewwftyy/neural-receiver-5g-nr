@@ -1,0 +1,37 @@
+scenario,receiver,ebno_db_at_target,status,gap_vs_genie_db,extra_power_vs_genie_pct,gap_vs_practical_db,extra_power_vs_practical_pct,gap_vs_ls_db,extra_power_vs_ls_pct
+speed_tdlC_10mps,ls_lin_cfo,3.25,ok,0.71,17.63,0.66,16.30,0.00,0.00
+speed_tdlC_10mps,lmmse_empirical_cfo,2.55,ok,0.00,0.00,-0.05,-1.13,-0.71,-14.99
+speed_tdlC_10mps,lmmse_practical_cfo,2.60,ok,0.05,1.14,0.00,0.00,-0.66,-14.01
+speed_tdlC_10mps,neural,2.58,ok,0.04,0.87,-0.01,-0.27,-0.67,-14.24
+speed_tdlC_20mps,ls_lin_cfo,3.33,ok,0.60,14.69,0.35,8.49,0.00,0.00
+speed_tdlC_20mps,lmmse_empirical_cfo,2.73,ok,0.00,0.00,-0.24,-5.40,-0.60,-12.81
+speed_tdlC_20mps,lmmse_practical_cfo,2.97,ok,0.24,5.71,0.00,0.00,-0.35,-7.82
+speed_tdlC_20mps,neural,2.72,ok,-0.01,-0.31,-0.25,-5.70,-0.61,-13.08
+speed_tdlC_30mps,ls_lin_cfo,3.62,ok,0.70,17.37,-0.01,-0.19,0.00,0.00
+speed_tdlC_30mps,lmmse_empirical_cfo,2.93,ok,0.00,0.00,-0.70,-14.96,-0.70,-14.80
+speed_tdlC_30mps,lmmse_practical_cfo,3.63,ok,0.70,17.59,0.00,0.00,0.01,0.19
+speed_tdlC_30mps,neural,2.89,ok,-0.04,-0.80,-0.74,-15.64,-0.73,-15.48
+speed_tdlC_45mps,ls_lin_cfo,4.68,ok,0.96,24.68,-0.86,-18.05,0.00,0.00
+speed_tdlC_45mps,lmmse_empirical_cfo,3.72,ok,0.00,0.00,-1.82,-34.28,-0.96,-19.79
+speed_tdlC_45mps,lmmse_practical_cfo,5.55,ok,1.82,52.15,0.00,0.00,0.86,22.03
+speed_tdlC_45mps,neural,3.63,ok,-0.09,-2.09,-1.91,-35.65,-1.05,-21.47
+speed_tdlC_60mps,ls_lin_cfo,nan,never reached target in tested range,nan,nan,nan,nan,nan,nan
+speed_tdlC_60mps,lmmse_empirical_cfo,nan,never reached target in tested range,nan,nan,nan,nan,nan,nan
+speed_tdlC_60mps,lmmse_practical_cfo,nan,never reached target in tested range,nan,nan,nan,nan,nan,nan
+speed_tdlC_60mps,neural,6.36,ok,nan,nan,nan,nan,nan,nan
+delay_tdlC_100ns,ls_lin_cfo,3.20,ok,0.69,17.32,0.68,16.96,0.00,0.00
+delay_tdlC_100ns,lmmse_empirical_cfo,2.51,ok,0.00,0.00,-0.01,-0.31,-0.69,-14.77
+delay_tdlC_100ns,lmmse_practical_cfo,2.52,ok,0.01,0.31,0.00,0.00,-0.68,-14.50
+delay_tdlC_100ns,neural,2.58,ok,0.07,1.59,0.06,1.28,-0.63,-13.41
+delay_tdlC_300ns,ls_lin_cfo,3.72,ok,0.77,19.44,0.45,10.81,0.00,0.00
+delay_tdlC_300ns,lmmse_empirical_cfo,2.95,ok,0.00,0.00,-0.33,-7.22,-0.77,-16.27
+delay_tdlC_300ns,lmmse_practical_cfo,3.28,ok,0.33,7.78,0.00,0.00,-0.45,-9.76
+delay_tdlC_300ns,neural,3.53,ok,0.58,14.19,0.25,5.94,-0.20,-4.39
+delay_tdlC_600ns,ls_lin_cfo,4.53,ok,0.95,24.53,-0.33,-7.38,0.00,0.00
+delay_tdlC_600ns,lmmse_empirical_cfo,3.58,ok,0.00,0.00,-1.29,-25.63,-0.95,-19.70
+delay_tdlC_600ns,lmmse_practical_cfo,4.86,ok,1.29,34.45,0.00,0.00,0.33,7.97
+delay_tdlC_600ns,neural,4.98,ok,1.41,38.31,0.12,2.87,0.46,11.07
+delay_tdlC_1000ns,ls_lin_cfo,5.65,ok,1.40,38.13,-0.33,-7.40,0.00,0.00
+delay_tdlC_1000ns,lmmse_empirical_cfo,4.24,ok,0.00,0.00,-1.74,-32.96,-1.40,-27.61
+delay_tdlC_1000ns,lmmse_practical_cfo,5.98,ok,1.74,49.18,0.00,0.00,0.33,7.99
+delay_tdlC_1000ns,neural,6.41,ok,2.17,64.77,0.43,10.45,0.77,19.28

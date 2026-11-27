@@ -1,0 +1,52 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261010205959
+Username: LAPUTOP\Efty Al Rabby
+RunAs User: LAPUTOP\Efty Al Rabby
+Configuration Name: 
+Machine: LAPUTOP (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\run_checks.ps1
+Process ID: 6672
+PSVersion: 5.1.26100.9549
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9549
+BuildVersion: 10.0.26100.9549
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+======================================================================
+[20:59:59] START  Claim 2: estimation degrees of freedom vs delay spread
+======================================================================
+
+[21:00:43] OK  Claim 2: estimation degrees of freedom vs delay spread  (0.7 min)
+
+======================================================================
+[21:00:43] START  Repeat the extreme sweep, adapted model, independent seed
+======================================================================
+
+[21:10:49] OK  Repeat the extreme sweep, adapted model, independent seed  (10.1 min)
+
+======================================================================
+[21:10:49] START  Summarize the repeat
+======================================================================
+
+[21:10:49] OK  Summarize the repeat  (0 min)
+
+======================================================================
+FINISHED in 10.8 minutes
+
+Step                                                      Status Minutes
+----                                                      ------ -------
+Claim 2: estimation degrees of freedom vs delay spread    OK         0.7
+Repeat the extreme sweep, adapted model, independent seed OK        10.1
+Summarize the repeat                                      OK           0
+
+
+Log saved to: D:\Research\NRX\nrx_project\results\run_log_checks_20261010_205959.txt
+**********************
+Windows PowerShell transcript end
+End time: 20261010211049
+**********************

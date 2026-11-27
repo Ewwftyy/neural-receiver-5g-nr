@@ -1,130 +1,107 @@
 # Neural and hybrid receivers for 5G NR PUSCH
 
-Standard-compliant 5G NR uplink (PUSCH) link-level simulation with 3GPP TDL channels and
-hardware impairments, used to compare a fully convolutional neural receiver, a lightweight
-hybrid receiver, and several classical baselines, including genie-aided LMMSE channel
-estimation.
+Link-level simulation of a 5G NR uplink (PUSCH) with 3GPP TDL channels, hardware impairments,
+classical baselines, a fully convolutional neural receiver and a lightweight hybrid receiver.
+The question studied is when learned receivers help, and how far their behaviour outside the
+training range can be predicted from in-range tests.
 
-Built on [Sionna](https://nvlabs.github.io/sionna/) (PyTorch) and released for reproducibility.
+Built on [Sionna](https://nvlabs.github.io/sionna/) 2.x with PyTorch.
 
-## Main findings
+## Correction to earlier versions of this repository
 
-All numbers are the Eb/N0 required for 10 % BLER after LDPC decoding. Negative means better
-than the reference.
+Up to November 2026 the "genie LMMSE" baseline used Sionna's `PUSCHLMMSEChannelEstimator`. That
+estimator interpolates in frequency and then in time as two separate steps. Given the true channel
+statistics it still has an error floor at long delay spreads (normalized MSE about -11.6 dB at
+TDL-C 1500 ns for both 6 and 10 dB Eb/N0, against -16.6 and -19.3 dB for the exact estimator).
+It is replaced by the exact joint time-frequency LMMSE in `nrx/lmmse2d.py`; Sionna's estimator is
+kept as `lmmse_sep_*` for reference. With the corrected baseline, the earlier claim that learned
+receivers beat genie LMMSE at 1500-2000 ns delay spread no longer holds. The tables in
+`EXPERIMENTS.md` and the files directly under `results/` predate the correction.
 
-| Condition | Full neural | Hybrid (ours) | Practical LMMSE | Reference |
+## Current findings (revision run 3, `results/revision3/RESULTS.md`)
+
+Eb/N0 needed for 10 % BLER after LDPC decoding; TDL-C, time-domain channel with the NR cyclic
+prefix, CFO up to 2 %, IQ imbalance; mean of 4 training seeds. Gap to genie LMMSE, positive means
+the learned receiver needs more power.
+
+| Delay spread | Neural, narrow training (30-300 ns) | Neural, wide training (30-1000 ns) | Hybrid, narrow | Hybrid, wide |
 |---|---|---|---|---|
-| Inside training range (dense pilots) | +0.03 to +0.15 dB | +0.05 to +0.15 dB | +0.05 to +1.53 dB | genie LMMSE |
-| Delay spread 2000 ns (outside training) | **-0.90 dB** | **-0.89 dB** | did not reach 10 % BLER | genie LMMSE |
-| One DMRS symbol, 20 m/s | **-4.08 dB** | -2.51 dB | reference | best classical |
-| One DMRS symbol, 30 m/s | works (4.47 dB) | works (6.39 dB) | fails | - |
+| 100 ns | +0.03 dB | +0.02 dB | +0.15 dB | +0.16 dB |
+| 300 ns | +0.22 dB | -0.03 dB | +0.16 dB | +0.12 dB |
+| 1000 ns | +1.43 dB | +0.27 dB | +1.05 dB | +0.44 dB |
+| 1500 ns | +2.91 dB | +0.67 dB | +1.76 dB | +0.90 dB |
+| 2000 ns | +5.31 dB | +0.86 dB | +3.19 dB | +1.24 dB |
 
-1. **Inside the training range, learned receivers only match a well-tuned classical receiver.**
-2. **They win where classical assumptions break:** strong frequency selectivity, and sparse pilots
-   with mobility.
-3. **Generalization is set by training coverage, not architecture.** Widening the training delay
-   spread from 30-300 ns to 30-1000 ns turned a 5.97 dB deficit at 2000 ns into a 0.90 dB
-   advantage, costing at most 0.1 dB at speeds up to 45 m/s.
-4. **The hybrid matches the full neural receiver** (within 0.05 dB) with 3.9x fewer parameters
-   (17,224 vs 66,500) and FLOPs (21.6 M vs 85.0 M per slot).
-5. **Baseline pitfall:** DMRS-based CFO compensation also removes the Doppler shift of a dominant
-   line-of-sight path, invalidating the LMMSE correlation model and costing 0.84 dB. Comparing a
-   neural receiver against such a baseline creates an apparent gain that does not exist.
+1. Inside the training range every learned receiver is within 0.22 dB of genie LMMSE on TDL-C,
+   within 0.19 dB on TDL-A/B/D at 300 ns, and within 0.26 dB on measured indoor channels.
+2. Outside it, narrow-trained receivers lose 1.4-5.3 dB to genie LMMSE. Wider training closes most
+   of the gap on TDL-C but not on TDL-A/B (1.9-3.3 dB behind at 2000 ns).
+3. Against a practical LMMSE (statistics from the training mix) the learned receivers win clearly
+   out of range, because those statistics are wrong there.
+4. In-range tests do not separate receivers that differ out of range. A 50k-step and a 100k-step
+   network differ by 0.03 dB at 100 ns and by 3.8 dB at 2000 ns. One of four narrow seeds, the one
+   with the best validation score, was the worst out of range in two independent evaluations.
+   Revision run 4 (below) tests this with 10 seeds and paired statistics.
+5. Two baseline pitfalls: the separable LMMSE above (1.75-2.6 dB at 1500-2000 ns), and DMRS-based
+   CFO estimation at 60 m/s, which treats Doppler rotation between the two DMRS symbols as CFO
+   and costs about 3 dB.
 
-## Receivers compared
+## Reproducing
 
-- `ls_lin` / `ls_lin_cfo`: LS channel estimation, linear interpolation, LMMSE equalization,
-  with and without classical CFO compensation.
-- `lmmse_nominal_cfo`: LMMSE with analytical 3GPP TDL statistics (mismatched after CFO
-  compensation on line-of-sight high-speed channels; see finding 5).
-- `lmmse_empirical_cfo`: LMMSE with the empirical statistics of the test scenario measured after
-  CFO compensation. Genie-aided, the strongest classical receiver.
-- `lmmse_practical_cfo`: LMMSE with one fixed set of statistics from the training mix, used in
-  every scenario. The realistic classical competitor.
-- `perfect_csi`: genie propagation channel (not an upper bound under impairments).
-- `neural`: fully convolutional receiver with dilated depthwise-separable residual blocks.
-- `hybrid`: classical front end plus a learned residual LLR correction, zero-initialized so that
-  it starts exactly at the classical receiver.
+Windows PowerShell, with the Python environment path set at the top of each `run_*.ps1`.
 
-## Simulation setup
-
-- 5G NR PUSCH, single user, single layer, 2 receive antennas
-- 4 PRBs (48 subcarriers), 30 kHz subcarrier spacing, 14 OFDM symbols per slot, 3.5 GHz
-- MCS index 14 (16QAM, code rate 0.54), 5G LDPC with CRC
-- DMRS type A, one or two symbols per slot
-- Channels: 3GPP TDL-A/B/C for training, TDL-C/D/E for testing
-- Impairments: CFO up to 2 % of the subcarrier spacing, IQ imbalance up to 1 dB and 5 degrees,
-  transmitter clipping 5-10 dB above RMS
-- Metric: BLER after LDPC decoding, at least 100 block errors or 10,000 blocks per point
-
-## Installation
-
-Requires Python 3.12 and an NVIDIA GPU (tested on an RTX 4050 laptop, 6 GB).
-
-```bash
-python -m venv .venv
-# Windows:  .venv\Scripts\activate
-# Linux:    source .venv/bin/activate
-pip install --upgrade pip
-# Install PyTorch with CUDA using the command from https://pytorch.org/get-started/locally/
-pip install -r requirements.txt
-```
-
-## Quick start
-
-```bash
+```powershell
+pip install -r requirements.txt      # after installing PyTorch with CUDA from pytorch.org
 cd scripts
-python sanity_checks.py                                    # 13 correctness checks, all must pass
-python train.py --config ../configs/base.json --model hybrid --steps 100000 --out ../runs/hybrid
-python evaluate.py --config ../configs/final_eval.json --neural ../runs/neural/best.pt --hybrid ../runs/hybrid/best.pt --out ../results/eval.csv
-python summarize_results.py --csv ../results/eval.csv --out ../results/summary.csv
-python plot_sweep.py --csv ../results/eval.csv --outdir ../figures
+python sanity_checks.py              # 13 checks of the transmit/receive chain
+python verify_all.py                 # 27 known-answer tests (channel, LMMSE, DD, CFO, statistics)
+python verify_rev4.py                # 7 tests of the run-4 code and analysis
+cd ..
+powershell -ExecutionPolicy Bypass -File .\run_revision3.ps1   # about 14 h on an RTX 4050 laptop
+powershell -ExecutionPolicy Bypass -File .\run_revision4.ps1   # about 18 h, includes training
 ```
 
-Full command sequences for every experiment in the paper are in [EXPERIMENTS.md](EXPERIMENTS.md).
+Each run script starts with the checks above and stops if any fails. Each one has a pre-registered
+plan with its decision rules, written before the run: `results/revision3/PLAN.md`,
+`results/revision4/PLAN.md`. Re-running a script resumes it.
 
-## Repository layout
+## Main files
 
-| Path | Contents |
+| File | Purpose |
 |---|---|
-| `nrx/` | Simulation engine: system model, impairments, classical receiver, learned models, metrics |
-| `scripts/` | Training, evaluation, plotting, complexity measurement, sanity checks |
-| `configs/` | JSON configuration for every experiment |
-| `runs/` | Trained checkpoints and training logs |
-| `results/` | Evaluation CSVs and summary tables |
-| `figures/` | Generated figures |
+| `nrx/system.py` | PUSCH transmitter, channels, noise, impairments |
+| `nrx/time_channel.py` | Time-domain TDL channel with the NR cyclic prefix (inter-symbol interference from echoes beyond the CP) |
+| `nrx/lmmse2d.py` | Exact joint time-frequency LMMSE channel estimator |
+| `nrx/dd.py` | Decision-directed receiver (re-estimation from decoded data) |
+| `nrx/classical.py` | LMMSE detection, CFO estimation, demapping and decoding helpers |
+| `nrx/models.py` | Neural receiver (66,500 parameters) and hybrid receiver (17,224) |
+| `nrx/external_channel.py` | Measured or ray-traced channels from `.npz` files |
+| `scripts/train.py` | Training with validation and checkpoints |
+| `scripts/evaluate.py` | Paired Monte Carlo BLER; adaptive or fixed-block mode with per-block error flags |
+| `scripts/diag_estimation.py` | Channel-estimate error of each estimator |
+| `scripts/summarize_rev2.py` | Thresholds, seed statistics and gaps per evaluation block |
+| `scripts/analyze_rev4.py` | Applies the run-4 rules (paired McNemar tests, Holm correction, rank correlations) |
+| `scripts/val_bmd.py` | Validation score on a large shared validation set |
+| `tools/dichasus_to_npz.py` | Converts DICHASUS measurements to the simulated subcarrier grid |
 
-## Correctness
+## Receivers
 
-`scripts/sanity_checks.py` runs 13 checks before any experiment, including: the transmitter matches
-Sionna's own PUSCH transmitter; simulated 16QAM over AWGN matches the textbook BER within 2 %;
-the classical receiver reproduces Sionna's receiver LLRs (correlation 1.0000); IQ imbalance places
-its mirror image at the mirrored subcarrier; CFO produces the physically predicted phase
-progression and is removed by the estimator; empirical channel correlations match Sionna's
-analytical TDL model; and gradients flow through the data-extraction path.
+- `ls_lin(_cfo)`: LS estimation with linear interpolation, with or without DMRS-based CFO removal.
+- `lmmse_empirical_cfo` (genie LMMSE): exact joint LMMSE with the statistics of the test scenario.
+- `lmmse_practical_cfo`: exact joint LMMSE with one set of statistics from the training mix.
+- `dd_genie_cfo`, `dd_practical_cfo`: two rounds of decision-directed re-estimation.
+- `perfect_csi`: true channel; not an upper bound under impairments or inter-symbol interference.
+- Neural and hybrid receivers: names in the result files give training range and seed,
+  e.g. `nn100_narrow_s3` (100k steps, 30-300 ns, seed 3).
 
-## Reproducibility notes
+## Setup and limitations
 
-- Every experiment is fully described by a JSON config in `configs/`.
-- Random seeds are fixed; the validation set is independent of the training seed, so runs with
-  different seeds are directly comparable.
-- Evaluation CSVs include 95 % Wilson confidence intervals for each BLER point.
-- Measurement uncertainty: about 0.02 dB in the waterfall region, up to 0.3 dB at 2000 ns and
-  1.2 dB at 60 m/s, where the curves are nearly flat. Differences below 0.1 dB are ties.
+4 PRB (48 subcarriers), 30 kHz spacing, 14 symbols, 2 receive antennas, 16QAM (MCS 14), LDPC.
+Channel taps are constant within an OFDM symbol, so Doppler inter-carrier interference is not
+modelled (about -27 dB at 60 m/s). Channels are normalized per slot, as in Sionna's `OFDMChannel`.
+Single user and single layer. The measured channels are indoor snapshots, so they carry no
+long delay spreads and no intra-slot Doppler.
 
-## Limitations
+## Citation
 
-- Simulated 3GPP TDL channels only; no ray-traced or measured channels (an `.npz` adapter for
-  external channels is included but untested with real datasets).
-- Single user, single layer, 2 receive antennas, 4 PRBs.
-- The one-DMRS experiments exclude CFO, because DMRS-based CFO estimation needs two DMRS symbols.
-- Batch-size-1 GPU latency is dominated by overhead, so complexity is reported as parameters and
-  FLOPs rather than latency.
-
-## License
-
-MIT, see [LICENSE](LICENSE).
-
-## Acknowledgements
-
-Built with [Sionna](https://nvlabs.github.io/sionna/) and [PyTorch](https://pytorch.org/).
+See `CITATION.cff`.

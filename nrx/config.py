@@ -51,6 +51,10 @@ class ScenarioConfig:
     speed_mps: Tuple[float, float] = (0.0, 15.0)           # sampled uniformly per example
     npz_path: Optional[str] = None
     impairments: ImpairmentConfig = field(default_factory=ImpairmentConfig)
+    # "freq": Sionna OFDMChannel (per-resource-element product; echoes beyond the CP
+    # are not modeled). "time": waveform-level convolution with the standard NR CP
+    # (nrx/time_channel.py), which includes inter-symbol and inter-carrier interference.
+    domain: str = "freq"
 
 
 @dataclass

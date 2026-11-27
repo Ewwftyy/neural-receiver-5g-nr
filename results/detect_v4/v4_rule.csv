@@ -1,0 +1,6 @@
+group,lost_caught_1s,lost_caught_3s,early,fine_runs_alarmed,tie_runs_alarmed,in_competence_ls_only,upper95_rate,median_delay_ms,pass_detection_95pct_3s,pass_no_false_alarm,pass_rate_le_1e-4
+all,99/100,100/100,0,0/230,0/120,98/1640000,7.28e-05,310,yes,yes,yes
+after3s,99/100,100/100,0,0/40,0/0,7/520000,2.77e-05,310,yes,yes,yes
+dichasus,0/0,0/0,0,0/60,0/0,14/240000,9.79e-05,,no lost runs,yes,yes
+hybrid,0/0,0/0,0,0/70,0/0,14/280000,8.39e-05,,no lost runs,yes,yes
+impair,0/0,0/0,0,0/60,0/120,63/600000,1.34e-04,,no lost runs,yes,NO

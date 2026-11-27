@@ -19,6 +19,7 @@ from sionna.phy.utils import ebnodb2no
 
 from .config import ScenarioConfig, SystemConfig
 from .external_channel import NPZChannel
+from .time_channel import TimeDomainTDL
 from .impairments import pa_clipping, receiver_impairments
 
 
@@ -30,6 +31,7 @@ class Batch:
     b: torch.Tensor      # information bits [B, 1, tb_size]
     c: torch.Tensor      # coded (scrambled) bits = training labels [B, 1, num_coded_bits]
     ebno_db: torch.Tensor
+    x: Optional[torch.Tensor] = None   # transmitted resource grid [B, 1, 1, T, F] (after PA clipping)
 
 
 class PUSCHSystem:
@@ -88,6 +90,11 @@ class PUSCHSystem:
                 self._channel_cache[key] = NPZChannel(scenario.npz_path, self.cfg.num_rx_ant,
                                                       self.num_ofdm_symbols, self.fft_size, self.device)
             return self._channel_cache[key]
+        if getattr(scenario, "domain", "freq") == "time":
+            key = ("tdl_time", model, scenario.speed_mps)
+            if key not in self._channel_cache:
+                self._channel_cache[key] = TimeDomainTDL(self, model, scenario.speed_mps)
+            return self._channel_cache[key]
         key = ("tdl", model, scenario.speed_mps)
         if key not in self._channel_cache:
             tdl = TDL(model, delay_spread=100e-9, carrier_frequency=self.cfg.carrier_frequency,
@@ -114,13 +121,17 @@ class PUSCHSystem:
             y, h = self.get_channel(scenario)(x)
         else:
             model = random.choice(scenario.tdl_models)
-            tdl, ofdm_channel = self.get_channel(scenario, model)
             lo, hi = scenario.delay_spread_ns
-            tdl.delay_spread = math.exp(random.uniform(math.log(lo), math.log(hi))) * 1e-9
-            y, h = ofdm_channel(x)
+            if getattr(scenario, "domain", "freq") == "time":
+                td = self.get_channel(scenario, model)
+                y, h = td(x, math.exp(random.uniform(math.log(lo), math.log(hi))) * 1e-9)
+            else:
+                tdl, ofdm_channel = self.get_channel(scenario, model)
+                tdl.delay_spread = math.exp(random.uniform(math.log(lo), math.log(hi))) * 1e-9
+                y, h = ofdm_channel(x)
 
         noise = torch.complex(torch.randn_like(y.real), torch.randn_like(y.real))
         y = y + noise * torch.sqrt(no / 2.0).view(-1, 1, 1, 1, 1)
 
         y = receiver_impairments(y, scenario.impairments, self.cp_length)
-        return Batch(y=y, no=no, h=h, b=b, c=c, ebno_db=ebno_db)
+        return Batch(y=y, no=no, h=h, b=b, c=c, ebno_db=ebno_db, x=x)

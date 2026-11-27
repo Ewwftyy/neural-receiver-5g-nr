@@ -1,0 +1,7 @@
+suite,label,slots_after_change,always neural pass rate,always LS pass rate,Elnashar R5 pass rate,Elnashar R5c pass rate,shadow rule pass rate,per-slot oracle pass rate
+after3s,fine,240000,0.9131,0.5142,0.5617,0.7650,0.9131,0.9131
+after3s,lost,600000,0.8863,0.9270,0.9271,0.8959,0.9230,0.9375
+dichasus,fine,120000,0.6921,0.4077,0.5197,0.5448,0.6921,0.6922
+hybrid,fine,140000,0.7608,0.5261,0.6203,0.6552,0.7608,0.7609
+impair,fine,240000,0.4267,0.3032,0.3846,0.3697,0.4267,0.4269
+impair,tie,480000,0.9989,0.9975,0.9987,0.9984,0.9989,0.9989

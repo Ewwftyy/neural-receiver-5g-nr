@@ -1,0 +1,5 @@
+scenario,receiver,ebno_db_at_10pct_bler
+los_tdlD_30mps_clean,lmmse_empirical_cfo,2.46
+los_tdlD_30mps_clean,lmmse_nominal,2.46
+los_tdlD_30mps_clean,lmmse_nominal_cfo,3.24
+los_tdlD_30mps_clean,ls_lin_cfo,3.09

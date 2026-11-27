@@ -1,5 +1,10 @@
 # Experiments
 
+> **Note (November 2026).** The experiments and result files listed here predate the corrected
+> genie LMMSE baseline (see the correction in `README.md`). Statements that the learned receivers
+> beat genie LMMSE come from Sionna's separable estimator and are superseded by
+> `results/revision3/RESULTS.md`.
+
 Every command is run from the `scripts` directory. Replace `python` with the full path to your
 environment's interpreter if it is not activated. Approximate times are for an RTX 4050 laptop GPU.
 

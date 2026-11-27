@@ -1,0 +1,156 @@
+{
+  "system": {
+    "carrier_frequency": 3500000000.0,
+    "subcarrier_spacing": 30,
+    "n_size_grid": 4,
+    "num_rx_ant": 2,
+    "mcs_index": 14,
+    "mcs_table": 1,
+    "dmrs_config_type": 1,
+    "dmrs_length": 1,
+    "dmrs_additional_position": 0,
+    "num_cdm_groups_without_data": 2
+  },
+  "train_scenario": {
+    "name": "train",
+    "kind": "tdl",
+    "tdl_models": [
+      "A",
+      "B",
+      "C"
+    ],
+    "delay_spread_ns": [
+      30,
+      300
+    ],
+    "speed_mps": [
+      0,
+      15
+    ],
+    "impairments": {
+      "p_iq": 0.5,
+      "iq_gain_db_max": 1.0,
+      "iq_phase_deg_max": 5.0,
+      "p_clip": 0.5,
+      "clip_ratio_db_range": [
+        5.0,
+        10.0
+      ]
+    }
+  },
+  "eval_scenarios": [
+    {
+      "name": "oracle_onedmrs_3mps",
+      "tdl_models": [
+        "C"
+      ],
+      "delay_spread_ns": [
+        100,
+        100
+      ],
+      "speed_mps": [
+        3,
+        3
+      ],
+      "impairments": {}
+    },
+    {
+      "name": "oracle_onedmrs_30mps",
+      "tdl_models": [
+        "C"
+      ],
+      "delay_spread_ns": [
+        100,
+        100
+      ],
+      "speed_mps": [
+        30,
+        30
+      ],
+      "impairments": {}
+    }
+  ],
+  "model": {
+    "name": "hybrid",
+    "width": 32,
+    "cfo_compensation": true,
+    "dilations": [
+      1,
+      2,
+      3,
+      1
+    ]
+  },
+  "train": {
+    "steps": 20000,
+    "batch_size": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "ebno_db_range": [
+      -2.0,
+      14.0
+    ],
+    "val_every": 500,
+    "val_batches": 8,
+    "grad_clip": 1.0,
+    "amp": true,
+    "seed": 42
+  },
+  "eval": {
+    "ebno_db": [
+      0.0,
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0,
+      4.5,
+      5.0,
+      5.5,
+      6.0,
+      6.5,
+      7.0,
+      7.5,
+      8.0,
+      8.5,
+      9.0,
+      9.5,
+      10.0,
+      10.5,
+      11.0,
+      11.5,
+      12.0,
+      12.5,
+      13.0,
+      13.5,
+      14.0,
+      14.5,
+      15.0,
+      15.5,
+      16.0,
+      16.5,
+      17.0,
+      17.5,
+      18.0,
+      18.5,
+      19.0,
+      19.5,
+      20.0
+    ],
+    "batch_size": 128,
+    "min_block_errors": 100,
+    "max_blocks": 10000,
+    "receivers": [
+      "ls_lin",
+      "perfect_csi",
+      "lmmse_empirical",
+      "dd_genie",
+      "dd_oracle_genie",
+      "lmmse_practical_cfo",
+      "dd_practical_cfo"
+    ]
+  }
+}

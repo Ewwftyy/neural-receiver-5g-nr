@@ -1,0 +1,79 @@
+scenario,receiver,ebno_db_at_10pct_bler
+onedmrs_tdlC_10mps,dd_genie_cfo,2.57
+onedmrs_tdlC_10mps,dd_practical_cfo,2.58
+onedmrs_tdlC_10mps,hy1d_onedmrs_s1,2.93
+onedmrs_tdlC_10mps,hy1d_onedmrs_s2,2.95
+onedmrs_tdlC_10mps,hy1d_onedmrs_s3,2.41
+onedmrs_tdlC_10mps,hy1d_onedmrs_s42,2.95
+onedmrs_tdlC_10mps,lmmse_empirical_cfo,2.80
+onedmrs_tdlC_10mps,lmmse_practical_cfo,2.83
+onedmrs_tdlC_10mps,ls_lin_cfo,3.62
+onedmrs_tdlC_10mps,nn1d_onedmrs_s1,2.25
+onedmrs_tdlC_10mps,nn1d_onedmrs_s2,2.45
+onedmrs_tdlC_10mps,nn1d_onedmrs_s3,2.22
+onedmrs_tdlC_10mps,nn1d_onedmrs_s42,2.23
+onedmrs_tdlC_20mps,dd_genie_cfo,3.67
+onedmrs_tdlC_20mps,dd_practical_cfo,3.75
+onedmrs_tdlC_20mps,hy1d_onedmrs_s1,4.17
+onedmrs_tdlC_20mps,hy1d_onedmrs_s2,4.14
+onedmrs_tdlC_20mps,hy1d_onedmrs_s3,3.19
+onedmrs_tdlC_20mps,hy1d_onedmrs_s42,4.18
+onedmrs_tdlC_20mps,lmmse_empirical_cfo,7.47
+onedmrs_tdlC_20mps,lmmse_practical_cfo,7.26
+onedmrs_tdlC_20mps,ls_lin_cfo,7.46
+onedmrs_tdlC_20mps,nn1d_onedmrs_s1,2.98
+onedmrs_tdlC_20mps,nn1d_onedmrs_s2,3.94
+onedmrs_tdlC_20mps,nn1d_onedmrs_s3,2.82
+onedmrs_tdlC_20mps,nn1d_onedmrs_s42,2.78
+onedmrs_tdlC_30mps,dd_genie_cfo,8.63
+onedmrs_tdlC_30mps,dd_practical_cfo,7.15
+onedmrs_tdlC_30mps,hy1d_onedmrs_s1,6.21
+onedmrs_tdlC_30mps,hy1d_onedmrs_s2,6.19
+onedmrs_tdlC_30mps,hy1d_onedmrs_s3,4.67
+onedmrs_tdlC_30mps,hy1d_onedmrs_s42,6.31
+onedmrs_tdlC_30mps,lmmse_empirical_cfo,not reached
+onedmrs_tdlC_30mps,lmmse_practical_cfo,not reached
+onedmrs_tdlC_30mps,ls_lin_cfo,not reached
+onedmrs_tdlC_30mps,nn1d_onedmrs_s1,4.73
+onedmrs_tdlC_30mps,nn1d_onedmrs_s2,6.47
+onedmrs_tdlC_30mps,nn1d_onedmrs_s3,4.49
+onedmrs_tdlC_30mps,nn1d_onedmrs_s42,4.25
+onedmrs_tdlC_3mps,dd_genie_cfo,2.15
+onedmrs_tdlC_3mps,dd_practical_cfo,2.18
+onedmrs_tdlC_3mps,hy1d_onedmrs_s1,2.65
+onedmrs_tdlC_3mps,hy1d_onedmrs_s2,2.66
+onedmrs_tdlC_3mps,hy1d_onedmrs_s3,2.27
+onedmrs_tdlC_3mps,hy1d_onedmrs_s42,2.66
+onedmrs_tdlC_3mps,lmmse_empirical_cfo,2.21
+onedmrs_tdlC_3mps,lmmse_practical_cfo,2.23
+onedmrs_tdlC_3mps,ls_lin_cfo,2.94
+onedmrs_tdlC_3mps,nn1d_onedmrs_s1,2.10
+onedmrs_tdlC_3mps,nn1d_onedmrs_s2,2.14
+onedmrs_tdlC_3mps,nn1d_onedmrs_s3,2.08
+onedmrs_tdlC_3mps,nn1d_onedmrs_s42,2.10
+onedmrs_tdlC_45mps,dd_genie_cfo,not reached
+onedmrs_tdlC_45mps,dd_practical_cfo,not reached
+onedmrs_tdlC_45mps,hy1d_onedmrs_s1,not reached
+onedmrs_tdlC_45mps,hy1d_onedmrs_s2,not reached
+onedmrs_tdlC_45mps,hy1d_onedmrs_s3,not reached
+onedmrs_tdlC_45mps,hy1d_onedmrs_s42,not reached
+onedmrs_tdlC_45mps,lmmse_empirical_cfo,not reached
+onedmrs_tdlC_45mps,lmmse_practical_cfo,not reached
+onedmrs_tdlC_45mps,ls_lin_cfo,not reached
+onedmrs_tdlC_45mps,nn1d_onedmrs_s1,not reached
+onedmrs_tdlC_45mps,nn1d_onedmrs_s2,not reached
+onedmrs_tdlC_45mps,nn1d_onedmrs_s3,not reached
+onedmrs_tdlC_45mps,nn1d_onedmrs_s42,15.94
+onedmrs_tdlD_30mps,dd_genie_cfo,2.42
+onedmrs_tdlD_30mps,dd_practical_cfo,7.72
+onedmrs_tdlD_30mps,hy1d_onedmrs_s1,5.44
+onedmrs_tdlD_30mps,hy1d_onedmrs_s2,5.47
+onedmrs_tdlD_30mps,hy1d_onedmrs_s3,3.07
+onedmrs_tdlD_30mps,hy1d_onedmrs_s42,5.50
+onedmrs_tdlD_30mps,lmmse_empirical_cfo,2.66
+onedmrs_tdlD_30mps,lmmse_practical_cfo,not reached
+onedmrs_tdlD_30mps,ls_lin_cfo,not reached
+onedmrs_tdlD_30mps,nn1d_onedmrs_s1,4.62
+onedmrs_tdlD_30mps,nn1d_onedmrs_s2,6.48
+onedmrs_tdlD_30mps,nn1d_onedmrs_s3,3.90
+onedmrs_tdlD_30mps,nn1d_onedmrs_s42,3.65

@@ -1,0 +1,8 @@
+criterion,passed,evidence
+"detection within 1 s >= 95%, none early",yes,"100/100 caught, 0 early"
+no alarm in any fine stream,yes,0/140 fine runs alarmed
+in-competence LS-only rate <= 1e-4 (95% upper),yes,"14 events in 960000 slots, upper 2.45e-05"
+median delay (ms),,282
+90th percentile delay (ms),,530
+tie runs alarmed (fallback roughly neutral),,80/100
+"projected false alarms per hour (upper bound, independent slots)",,0.0018

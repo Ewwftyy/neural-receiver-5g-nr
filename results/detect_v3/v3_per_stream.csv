@@ -1,0 +1,73 @@
+fallback,suite,stream,label,neural_pass_after,fallback_pass_after,fallback_only_percent_after,runs_alarmed
+LS,corr_close,nochange_wide_3.5dB,fine,0.994,0.966,0.000,0/20
+LS,corr_long,nochange_narrow,fine,0.980,0.773,0.003,0/2
+LS,corr_long,nochange_wide,fine,0.976,0.772,0.003,0/2
+LS,corr_long,nochange_wide_3.5dB,fine,0.993,0.965,0.002,0/2
+LS,corr_long,snrdrop_wide,fine,0.391,0.003,0.000,0/2
+LS,corr_long,wide_2000ns_5dB,fine,0.850,0.252,0.000,0/2
+LS,corr_long,wide_2000ns_6dB,fine,0.954,0.497,0.000,0/2
+LS,corr_main,nochange_narrow,fine,0.981,0.780,0.005,0/20
+LS,corr_main,nochange_wide,fine,0.980,0.781,0.010,0/20
+LS,corr_main,snrdrop_narrow,fine,0.440,0.003,0.000,0/20
+LS,corr_main,snrdrop_wide,fine,0.396,0.003,0.000,0/20
+LS,corr_main,wide_2000ns_5dB,fine,0.855,0.255,0.000,0/20
+LS,corr_main,wide_2000ns_6dB,fine,0.950,0.498,0.000,0/20
+LS,mismatch,matched_pilots_2to1_3.5dB,fine,0.493,0.212,0.000,0/20
+LS,mismatch,matched_pilots_2to1_5dB,fine,0.590,0.297,0.000,0/20
+LS,mismatch,narrow_pilots_2to1_3.5dB,fine,0.264,0.209,0.005,0/20
+LS,mismatch,narrow_pilots_2to1_30mps_8dB,fine,0.346,0.284,0.010,0/20
+LS,mismatch,narrow_pilots_2to1_5dB,fine,0.329,0.296,0.003,0/20
+LS,mismatch,narrow_speed_100mps_4dB,fine,0.281,0.122,0.010,0/20
+LS,mismatch,narrow_speed_100mps_6dB,fine,0.461,0.360,0.050,0/20
+LS,mismatch,narrow_speed_150mps_6dB,fine,0.070,0.034,0.007,0/20
+LS,mismatch,wide_pilots_2to1_3.5dB,fine,0.261,0.207,0.003,0/20
+LS,mismatch,wide_pilots_2to1_5dB,fine,0.330,0.297,0.000,0/20
+LS,mismatch,wide_speed_150mps_6dB,fine,0.070,0.034,0.030,0/20
+LS,corr_close,narrow_500ns_4.5dB,tie,0.929,0.936,2.312,14/20
+LS,corr_close,narrow_500ns_5dB,tie,0.952,0.967,2.167,10/20
+LS,corr_close,narrow_700ns_5.5dB,tie,0.941,0.960,2.550,13/20
+LS,corr_close,narrow_700ns_5dB,tie,0.904,0.920,3.268,19/20
+LS,corr_main,narrow_1000ns_6dB,tie,0.908,0.922,2.748,15/20
+LS,mismatch,narrow_speed_150mps_4dB,tie,0.019,0.004,0.000,0/20
+LS,mismatch,wide_speed_150mps_4dB,tie,0.019,0.004,0.000,0/20
+LS,corr_main,narrow_1500ns_8dB,lost,0.899,0.936,4.635,18/20
+LS,corr_main,narrow_2000ns_11dB,lost,0.859,0.910,6.330,20/20
+LS,corr_main,narrow_2000ns_12dB,lost,0.893,0.929,4.645,19/20
+LS,corr_main,narrow_2000ns_13dB,lost,0.912,0.940,4.112,18/20
+LS,corr_main,narrow_2000ns_plus_drop,lost,0.878,0.921,5.475,19/20
+practical LMMSE,corr_close,narrow_500ns_4.5dB,fine,0.929,0.895,0.115,0/20
+practical LMMSE,corr_close,narrow_500ns_5dB,fine,0.952,0.920,0.028,0/20
+practical LMMSE,corr_close,narrow_700ns_5.5dB,fine,0.941,0.908,0.107,0/20
+practical LMMSE,corr_close,narrow_700ns_5dB,fine,0.904,0.862,0.168,0/20
+practical LMMSE,corr_close,nochange_wide_3.5dB,fine,0.994,0.995,0.115,0/20
+practical LMMSE,corr_long,nochange_narrow,fine,0.980,0.981,0.312,0/2
+practical LMMSE,corr_long,nochange_wide,fine,0.976,0.980,0.530,1/2
+practical LMMSE,corr_long,nochange_wide_3.5dB,fine,0.993,0.995,0.153,0/2
+practical LMMSE,corr_long,wide_2000ns_5dB,fine,0.850,0.189,0.002,0/2
+practical LMMSE,corr_long,wide_2000ns_6dB,fine,0.954,0.344,0.000,0/2
+practical LMMSE,corr_main,narrow_1000ns_6dB,fine,0.908,0.863,0.270,1/20
+practical LMMSE,corr_main,narrow_1500ns_8dB,fine,0.899,0.748,0.075,0/20
+practical LMMSE,corr_main,narrow_2000ns_11dB,fine,0.859,0.668,0.030,0/20
+practical LMMSE,corr_main,narrow_2000ns_12dB,fine,0.893,0.723,0.022,0/20
+practical LMMSE,corr_main,narrow_2000ns_13dB,fine,0.912,0.737,0.048,0/20
+practical LMMSE,corr_main,narrow_2000ns_plus_drop,fine,0.878,0.690,0.037,0/20
+practical LMMSE,corr_main,nochange_narrow,fine,0.981,0.982,0.310,0/20
+practical LMMSE,corr_main,nochange_wide,fine,0.980,0.984,0.512,1/20
+practical LMMSE,corr_main,wide_2000ns_5dB,fine,0.855,0.142,0.000,0/20
+practical LMMSE,corr_main,wide_2000ns_6dB,fine,0.950,0.284,0.000,0/20
+practical LMMSE,mismatch,matched_pilots_2to1_3.5dB,fine,0.493,0.260,0.000,0/20
+practical LMMSE,mismatch,matched_pilots_2to1_5dB,fine,0.590,0.320,0.000,0/20
+practical LMMSE,mismatch,narrow_pilots_2to1_30mps_8dB,fine,0.346,0.299,0.062,0/20
+practical LMMSE,mismatch,narrow_speed_100mps_4dB,fine,0.281,0.153,0.055,0/20
+practical LMMSE,mismatch,narrow_speed_100mps_6dB,fine,0.461,0.363,0.133,0/20
+practical LMMSE,mismatch,narrow_speed_150mps_6dB,fine,0.070,0.045,0.107,0/20
+practical LMMSE,mismatch,wide_speed_150mps_6dB,fine,0.070,0.045,0.062,0/20
+practical LMMSE,corr_main,snrdrop_narrow,tie,0.440,0.456,5.867,20/20
+practical LMMSE,mismatch,narrow_pilots_2to1_3.5dB,tie,0.264,0.254,0.128,0/20
+practical LMMSE,mismatch,narrow_pilots_2to1_5dB,tie,0.329,0.318,0.045,0/20
+practical LMMSE,mismatch,narrow_speed_150mps_4dB,tie,0.019,0.008,0.013,0/20
+practical LMMSE,mismatch,wide_pilots_2to1_3.5dB,tie,0.261,0.253,0.260,1/20
+practical LMMSE,mismatch,wide_pilots_2to1_5dB,tie,0.330,0.317,0.080,0/20
+practical LMMSE,mismatch,wide_speed_150mps_4dB,tie,0.019,0.009,0.015,0/20
+practical LMMSE,corr_long,snrdrop_wide,lost,0.391,0.449,8.680,2/2
+practical LMMSE,corr_main,snrdrop_wide,lost,0.396,0.458,9.155,20/20

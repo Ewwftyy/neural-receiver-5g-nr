@@ -1,0 +1,190 @@
+{
+  "system": {
+    "carrier_frequency": 3500000000.0,
+    "subcarrier_spacing": 30,
+    "n_size_grid": 4,
+    "num_rx_ant": 2,
+    "mcs_index": 14,
+    "mcs_table": 1,
+    "dmrs_config_type": 1,
+    "dmrs_length": 1,
+    "dmrs_additional_position": 3,
+    "num_cdm_groups_without_data": 2
+  },
+  "train_scenario": {
+    "name": "train",
+    "kind": "tdl",
+    "tdl_models": [
+      "A",
+      "B",
+      "C"
+    ],
+    "delay_spread_ns": [
+      30,
+      300
+    ],
+    "speed_mps": [
+      0,
+      15
+    ],
+    "impairments": {
+      "p_cfo": 0.5,
+      "cfo_max": 0.02,
+      "p_iq": 0.5,
+      "iq_gain_db_max": 1.0,
+      "iq_phase_deg_max": 5.0,
+      "p_clip": 0.5,
+      "clip_ratio_db_range": [
+        5.0,
+        10.0
+      ],
+      "p_phase_noise": 0.0,
+      "phase_noise_std_deg": 0.0
+    }
+  },
+  "eval_scenarios": [
+    {
+      "name": "low_100ns_3mps",
+      "tdl_models": [
+        "C"
+      ],
+      "delay_spread_ns": [
+        100,
+        100
+      ],
+      "speed_mps": [
+        3,
+        3
+      ],
+      "kind": "tdl",
+      "impairments": {
+        "p_cfo": 1.0,
+        "cfo_max": 0.02,
+        "p_iq": 1.0,
+        "iq_gain_db_max": 1.0,
+        "iq_phase_deg_max": 5.0
+      }
+    },
+    {
+      "name": "mid_300ns_10mps",
+      "tdl_models": [
+        "A"
+      ],
+      "delay_spread_ns": [
+        300,
+        300
+      ],
+      "speed_mps": [
+        10,
+        10
+      ],
+      "kind": "tdl",
+      "impairments": {
+        "p_cfo": 1.0,
+        "cfo_max": 0.02,
+        "p_iq": 1.0,
+        "iq_gain_db_max": 1.0,
+        "iq_phase_deg_max": 5.0
+      }
+    },
+    {
+      "name": "fast_100ns_30mps",
+      "tdl_models": [
+        "C"
+      ],
+      "delay_spread_ns": [
+        100,
+        100
+      ],
+      "speed_mps": [
+        30,
+        30
+      ],
+      "kind": "tdl",
+      "impairments": {
+        "p_cfo": 1.0,
+        "cfo_max": 0.02,
+        "p_iq": 1.0,
+        "iq_gain_db_max": 1.0,
+        "iq_phase_deg_max": 5.0
+      }
+    },
+    {
+      "name": "long_600ns_3mps",
+      "tdl_models": [
+        "C"
+      ],
+      "delay_spread_ns": [
+        600,
+        600
+      ],
+      "speed_mps": [
+        3,
+        3
+      ],
+      "kind": "tdl",
+      "impairments": {
+        "p_cfo": 1.0,
+        "cfo_max": 0.02,
+        "p_iq": 1.0,
+        "iq_gain_db_max": 1.0,
+        "iq_phase_deg_max": 5.0
+      }
+    }
+  ],
+  "model": {
+    "name": "hybrid",
+    "width": 32,
+    "cfo_compensation": true,
+    "dilations": [
+      1,
+      2,
+      3,
+      1
+    ]
+  },
+  "train": {
+    "steps": 100000,
+    "batch_size": 64,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "ebno_db_range": [
+      -2.0,
+      14.0
+    ],
+    "val_every": 500,
+    "val_batches": 8,
+    "grad_clip": 1.0,
+    "amp": true,
+    "seed": 42
+  },
+  "eval": {
+    "ebno_db": [
+      0.0,
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0,
+      10.0,
+      11.0,
+      12.0,
+      13.0,
+      14.0
+    ],
+    "batch_size": 128,
+    "min_block_errors": 200,
+    "max_blocks": 20000,
+    "receivers": [
+      "ls_lin_cfo",
+      "lmmse_empirical_cfo",
+      "lmmse_practical_cfo",
+      "neural",
+      "hybrid"
+    ]
+  }
+}

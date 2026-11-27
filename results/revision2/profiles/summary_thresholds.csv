@@ -1,0 +1,190 @@
+scenario,receiver,ebno_db_at_10pct_bler
+profile_tdlA_1000ns,dd_genie_cfo,3.92
+profile_tdlA_1000ns,dd_practical_cfo,11.93
+profile_tdlA_1000ns,hy_narrow_s1,5.57
+profile_tdlA_1000ns,hy_narrow_s2,5.61
+profile_tdlA_1000ns,hy_narrow_s3,6.12
+profile_tdlA_1000ns,hy_narrow_s42,6.15
+profile_tdlA_1000ns,hy_wide_s1,4.10
+profile_tdlA_1000ns,hy_wide_s2,4.15
+profile_tdlA_1000ns,hy_wide_s3,4.18
+profile_tdlA_1000ns,hy_wide_s42,4.16
+profile_tdlA_1000ns,lmmse_empirical_cfo,4.26
+profile_tdlA_1000ns,lmmse_practical_cfo,15.59
+profile_tdlA_1000ns,ls_lin_cfo,7.34
+profile_tdlA_1000ns,nn100_narrow_s1,7.61
+profile_tdlA_1000ns,nn100_narrow_s2,7.95
+profile_tdlA_1000ns,nn100_narrow_s3,8.87
+profile_tdlA_1000ns,nn100_narrow_s42,7.57
+profile_tdlA_1000ns,nn100_wide_s1,3.89
+profile_tdlA_1000ns,nn100_wide_s2,3.81
+profile_tdlA_1000ns,nn100_wide_s3,3.87
+profile_tdlA_1000ns,nn100_wide_s42,3.87
+profile_tdlA_2000ns,dd_genie_cfo,7.47
+profile_tdlA_2000ns,dd_practical_cfo,not reached
+profile_tdlA_2000ns,hy_narrow_s1,not reached
+profile_tdlA_2000ns,hy_narrow_s2,not reached
+profile_tdlA_2000ns,hy_narrow_s3,not reached
+profile_tdlA_2000ns,hy_narrow_s42,not reached
+profile_tdlA_2000ns,hy_wide_s1,9.18
+profile_tdlA_2000ns,hy_wide_s2,9.53
+profile_tdlA_2000ns,hy_wide_s3,9.13
+profile_tdlA_2000ns,hy_wide_s42,9.32
+profile_tdlA_2000ns,lmmse_empirical_cfo,not reached
+profile_tdlA_2000ns,lmmse_practical_cfo,not reached
+profile_tdlA_2000ns,ls_lin_cfo,not reached
+profile_tdlA_2000ns,nn100_narrow_s1,not reached
+profile_tdlA_2000ns,nn100_narrow_s2,not reached
+profile_tdlA_2000ns,nn100_narrow_s3,not reached
+profile_tdlA_2000ns,nn100_narrow_s42,not reached
+profile_tdlA_2000ns,nn100_wide_s1,8.76
+profile_tdlA_2000ns,nn100_wide_s2,8.76
+profile_tdlA_2000ns,nn100_wide_s3,8.68
+profile_tdlA_2000ns,nn100_wide_s42,8.72
+profile_tdlA_300ns,dd_genie_cfo,3.06
+profile_tdlA_300ns,dd_practical_cfo,3.24
+profile_tdlA_300ns,hy_narrow_s1,3.25
+profile_tdlA_300ns,hy_narrow_s2,3.23
+profile_tdlA_300ns,hy_narrow_s3,3.24
+profile_tdlA_300ns,hy_narrow_s42,3.26
+profile_tdlA_300ns,hy_wide_s1,3.22
+profile_tdlA_300ns,hy_wide_s2,3.20
+profile_tdlA_300ns,hy_wide_s3,3.22
+profile_tdlA_300ns,hy_wide_s42,3.24
+profile_tdlA_300ns,lmmse_empirical_cfo,3.12
+profile_tdlA_300ns,lmmse_practical_cfo,3.28
+profile_tdlA_300ns,ls_lin_cfo,3.87
+profile_tdlA_300ns,nn100_narrow_s1,3.25
+profile_tdlA_300ns,nn100_narrow_s2,3.24
+profile_tdlA_300ns,nn100_narrow_s3,3.24
+profile_tdlA_300ns,nn100_narrow_s42,3.22
+profile_tdlA_300ns,nn100_wide_s1,3.13
+profile_tdlA_300ns,nn100_wide_s2,3.10
+profile_tdlA_300ns,nn100_wide_s3,3.12
+profile_tdlA_300ns,nn100_wide_s42,3.11
+profile_tdlB_1000ns,dd_genie_cfo,3.96
+profile_tdlB_1000ns,dd_practical_cfo,8.60
+profile_tdlB_1000ns,hy_narrow_s1,5.21
+profile_tdlB_1000ns,hy_narrow_s2,5.26
+profile_tdlB_1000ns,hy_narrow_s3,5.32
+profile_tdlB_1000ns,hy_narrow_s42,5.47
+profile_tdlB_1000ns,hy_wide_s1,4.18
+profile_tdlB_1000ns,hy_wide_s2,4.18
+profile_tdlB_1000ns,hy_wide_s3,4.20
+profile_tdlB_1000ns,hy_wide_s42,4.19
+profile_tdlB_1000ns,lmmse_empirical_cfo,4.22
+profile_tdlB_1000ns,lmmse_practical_cfo,8.81
+profile_tdlB_1000ns,ls_lin_cfo,6.50
+profile_tdlB_1000ns,nn100_narrow_s1,6.54
+profile_tdlB_1000ns,nn100_narrow_s2,6.67
+profile_tdlB_1000ns,nn100_narrow_s3,7.49
+profile_tdlB_1000ns,nn100_narrow_s42,6.56
+profile_tdlB_1000ns,nn100_wide_s1,3.99
+profile_tdlB_1000ns,nn100_wide_s2,3.90
+profile_tdlB_1000ns,nn100_wide_s3,3.99
+profile_tdlB_1000ns,nn100_wide_s42,3.99
+profile_tdlB_2000ns,dd_genie_cfo,6.32
+profile_tdlB_2000ns,dd_practical_cfo,not reached
+profile_tdlB_2000ns,hy_narrow_s1,not reached
+profile_tdlB_2000ns,hy_narrow_s2,not reached
+profile_tdlB_2000ns,hy_narrow_s3,not reached
+profile_tdlB_2000ns,hy_narrow_s42,not reached
+profile_tdlB_2000ns,hy_wide_s1,7.19
+profile_tdlB_2000ns,hy_wide_s2,7.46
+profile_tdlB_2000ns,hy_wide_s3,7.33
+profile_tdlB_2000ns,hy_wide_s42,7.41
+profile_tdlB_2000ns,lmmse_empirical_cfo,9.58
+profile_tdlB_2000ns,lmmse_practical_cfo,not reached
+profile_tdlB_2000ns,ls_lin_cfo,not reached
+profile_tdlB_2000ns,nn100_narrow_s1,not reached
+profile_tdlB_2000ns,nn100_narrow_s2,not reached
+profile_tdlB_2000ns,nn100_narrow_s3,not reached
+profile_tdlB_2000ns,nn100_narrow_s42,not reached
+profile_tdlB_2000ns,nn100_wide_s1,6.67
+profile_tdlB_2000ns,nn100_wide_s2,6.62
+profile_tdlB_2000ns,nn100_wide_s3,6.70
+profile_tdlB_2000ns,nn100_wide_s42,6.65
+profile_tdlB_300ns,dd_genie_cfo,3.12
+profile_tdlB_300ns,dd_practical_cfo,3.20
+profile_tdlB_300ns,hy_narrow_s1,3.33
+profile_tdlB_300ns,hy_narrow_s2,3.32
+profile_tdlB_300ns,hy_narrow_s3,3.33
+profile_tdlB_300ns,hy_narrow_s42,3.34
+profile_tdlB_300ns,hy_wide_s1,3.31
+profile_tdlB_300ns,hy_wide_s2,3.33
+profile_tdlB_300ns,hy_wide_s3,3.33
+profile_tdlB_300ns,hy_wide_s42,3.30
+profile_tdlB_300ns,lmmse_empirical_cfo,3.16
+profile_tdlB_300ns,lmmse_practical_cfo,3.29
+profile_tdlB_300ns,ls_lin_cfo,3.99
+profile_tdlB_300ns,nn100_narrow_s1,3.23
+profile_tdlB_300ns,nn100_narrow_s2,3.24
+profile_tdlB_300ns,nn100_narrow_s3,3.23
+profile_tdlB_300ns,nn100_narrow_s42,3.25
+profile_tdlB_300ns,nn100_wide_s1,3.21
+profile_tdlB_300ns,nn100_wide_s2,3.16
+profile_tdlB_300ns,nn100_wide_s3,3.18
+profile_tdlB_300ns,nn100_wide_s42,3.17
+profile_tdlD_1000ns,dd_genie_cfo,2.55
+profile_tdlD_1000ns,dd_practical_cfo,2.77
+profile_tdlD_1000ns,hy_narrow_s1,2.91
+profile_tdlD_1000ns,hy_narrow_s2,2.90
+profile_tdlD_1000ns,hy_narrow_s3,2.92
+profile_tdlD_1000ns,hy_narrow_s42,2.90
+profile_tdlD_1000ns,hy_wide_s1,2.84
+profile_tdlD_1000ns,hy_wide_s2,2.84
+profile_tdlD_1000ns,hy_wide_s3,2.85
+profile_tdlD_1000ns,hy_wide_s42,2.83
+profile_tdlD_1000ns,lmmse_empirical_cfo,2.66
+profile_tdlD_1000ns,lmmse_practical_cfo,2.87
+profile_tdlD_1000ns,ls_lin_cfo,3.37
+profile_tdlD_1000ns,nn100_narrow_s1,2.89
+profile_tdlD_1000ns,nn100_narrow_s2,2.89
+profile_tdlD_1000ns,nn100_narrow_s3,2.87
+profile_tdlD_1000ns,nn100_narrow_s42,2.90
+profile_tdlD_1000ns,nn100_wide_s1,2.74
+profile_tdlD_1000ns,nn100_wide_s2,2.70
+profile_tdlD_1000ns,nn100_wide_s3,2.73
+profile_tdlD_1000ns,nn100_wide_s42,2.70
+profile_tdlD_2000ns,dd_genie_cfo,2.65
+profile_tdlD_2000ns,dd_practical_cfo,3.37
+profile_tdlD_2000ns,hy_narrow_s1,3.39
+profile_tdlD_2000ns,hy_narrow_s2,3.37
+profile_tdlD_2000ns,hy_narrow_s3,3.41
+profile_tdlD_2000ns,hy_narrow_s42,3.40
+profile_tdlD_2000ns,hy_wide_s1,3.08
+profile_tdlD_2000ns,hy_wide_s2,3.10
+profile_tdlD_2000ns,hy_wide_s3,3.17
+profile_tdlD_2000ns,hy_wide_s42,3.12
+profile_tdlD_2000ns,lmmse_empirical_cfo,2.78
+profile_tdlD_2000ns,lmmse_practical_cfo,3.46
+profile_tdlD_2000ns,ls_lin_cfo,3.72
+profile_tdlD_2000ns,nn100_narrow_s1,3.43
+profile_tdlD_2000ns,nn100_narrow_s2,3.44
+profile_tdlD_2000ns,nn100_narrow_s3,3.43
+profile_tdlD_2000ns,nn100_narrow_s42,3.41
+profile_tdlD_2000ns,nn100_wide_s1,2.99
+profile_tdlD_2000ns,nn100_wide_s2,2.96
+profile_tdlD_2000ns,nn100_wide_s3,3.00
+profile_tdlD_2000ns,nn100_wide_s42,2.98
+profile_tdlD_300ns,dd_genie_cfo,2.36
+profile_tdlD_300ns,dd_practical_cfo,2.48
+profile_tdlD_300ns,hy_narrow_s1,2.61
+profile_tdlD_300ns,hy_narrow_s2,2.60
+profile_tdlD_300ns,hy_narrow_s3,2.60
+profile_tdlD_300ns,hy_narrow_s42,2.62
+profile_tdlD_300ns,hy_wide_s1,2.59
+profile_tdlD_300ns,hy_wide_s2,2.59
+profile_tdlD_300ns,hy_wide_s3,2.60
+profile_tdlD_300ns,hy_wide_s42,2.59
+profile_tdlD_300ns,lmmse_empirical_cfo,2.44
+profile_tdlD_300ns,lmmse_practical_cfo,2.54
+profile_tdlD_300ns,ls_lin_cfo,3.16
+profile_tdlD_300ns,nn100_narrow_s1,2.54
+profile_tdlD_300ns,nn100_narrow_s2,2.53
+profile_tdlD_300ns,nn100_narrow_s3,2.53
+profile_tdlD_300ns,nn100_narrow_s42,2.52
+profile_tdlD_300ns,nn100_wide_s1,2.50
+profile_tdlD_300ns,nn100_wide_s2,2.48
+profile_tdlD_300ns,nn100_wide_s3,2.51
+profile_tdlD_300ns,nn100_wide_s42,2.49
