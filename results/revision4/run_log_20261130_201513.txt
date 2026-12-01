@@ -1,0 +1,375 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261130201513
+Username: LAPUTOP\Efty Al Rabby
+RunAs User: LAPUTOP\Efty Al Rabby
+Configuration Name: 
+Machine: LAPUTOP (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -ExecutionPolicy Bypass -File .\run_revision4.ps1
+Process ID: 29916
+PSVersion: 5.1.26100.10068
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10068
+BuildVersion: 10.0.26100.10068
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+======================================================================
+[20:15:13] START  Write configs
+wrote eval_rev4_precision.json ['delay_tdlC_100ns', 'delay_tdlC_300ns', 'delay_tdlC_1500ns', 'delay_tdlC_2000ns', 'profile_tdlA_1000ns', 'profile_tdlB_1000ns']
+wrote eval_rev4_isi.json ['oracle_tdlC_100ns', 'oracle_tdlC_1500ns', 'oracle_tdlC_2000ns']
+[20:15:14] OK  Write configs  (0 min)
+
+======================================================================
+[20:15:14] START  Sanity checks (13)
+[PASS] transmit path matches PUSCHTransmitter
+[PASS] 16QAM AWGN BER matches theory  (Es/N0=14 dB: sim 9.35e-03 vs theory 9.38e-03; Es/N0=18 dB: sim 1.43e-04 vs theory 1.43e-04)
+[PASS] grid <-> time round trip
+[PASS] IQ imbalance mirror position  (energy at [18, 30], expected [18, 30])
+[PASS] CFO phase progression across OFDM symbols  (estimated normalized CFO +0.0094)
+[PASS] classical CFO estimation and removal  (error power 0.910 -> 0.00090)
+[PASS] classical grid LLRs match Sionna receiver  (correlation 1.0000, sign agreement 1.0000)
+[PASS] LLR sign convention (positive = bit 1)  (hard-decision BER 0.00e+00)
+[PASS] hybrid receiver starts identical to classical
+[PASS] gradients reach the network  (gradient L1 norm 4.981e+01)
+[PASS] LDPC decoding chain  (0/16 block errors at 25 dB)
+[PASS] external .npz channel adapter  (y shape (8, 1, 2, 14, 48))
+[PASS] empirical channel correlations match Sionna's TDL model  (max deviation time 0.010, frequency 0.023)
+
+13/13 checks passed
+[20:15:45] OK  Sanity checks (13)  (0.5 min)
+
+======================================================================
+[20:15:45] START  Known-answer verification suite (27)
+[PASS] NR cyclic prefix lengths at 15.36 MHz (TS 38.211): 44/36 samples, slot = 7680 samples (expected 44/36, 7680 = 0.5 ms)
+[PASS] Time-domain channel = independent numpy implementation (echoes up to 6x the CP): max relative difference 1.0e-06
+[PASS] Echoes beyond the CP do create interference in the test above: SIR 6.2 dB
+[PASS] Fractional-delay paths inside the CP give y = h x (interpolation kernel): residual -99.0 dB
+[PASS] Noise variance in y equals N0: measured/expected = 0.998
+[PASS] Channel normalized to unit average energy: E|h|^2 = 1.000
+[PASS] Time-domain channel normalized the same way: E|h|^2 = 1.000
+[PASS] Joint LMMSE estimate = float64 brute force: max relative difference 8.0e-06
+[PASS] Joint LMMSE error variance = float64 brute force: max difference 6.1e-07
+[PASS] Genie LMMSE at least as accurate as practical (TDL-C 1500 ns, 2 DMRS, 4 dB): genie -15.6 dB, practical -7.3 dB
+[PASS] Genie LMMSE error variance matches measured error (TDL-C 1500 ns, 2 DMRS, 4 dB): measured -15.6 dB, predicted -15.7 dB
+[PASS] Genie LMMSE at least as accurate as practical (TDL-C 1500 ns, 2 DMRS, 10 dB): genie -20.6 dB, practical -8.6 dB
+[PASS] Genie LMMSE error variance matches measured error (TDL-C 1500 ns, 2 DMRS, 10 dB): measured -20.6 dB, predicted -20.6 dB
+[PASS] Genie LMMSE at least as accurate as practical (TDL-C 100 ns, 60 m/s, 2 DMRS, 4 dB): genie -17.4 dB, practical -14.2 dB
+[PASS] Genie LMMSE error variance matches measured error (TDL-C 100 ns, 60 m/s, 2 DMRS, 4 dB): measured -17.4 dB, predicted -17.3 dB
+[PASS] Genie LMMSE at least as accurate as practical (TDL-C 100 ns, 60 m/s, 2 DMRS, 10 dB): genie -19.7 dB, practical -17.0 dB
+[PASS] Genie LMMSE error variance matches measured error (TDL-C 100 ns, 60 m/s, 2 DMRS, 10 dB): measured -19.7 dB, predicted -19.7 dB
+[PASS] Genie LMMSE at least as accurate as practical (TDL-C 100 ns, 30 m/s, 1 DMRS, 4 dB): genie -7.9 dB, practical -7.6 dB
+[PASS] Genie LMMSE error variance matches measured error (TDL-C 100 ns, 30 m/s, 1 DMRS, 4 dB): measured -7.9 dB, predicted -7.9 dB
+[PASS] Genie LMMSE at least as accurate as practical (TDL-C 100 ns, 30 m/s, 1 DMRS, 10 dB): genie -7.5 dB, practical -7.3 dB
+[PASS] Genie LMMSE error variance matches measured error (TDL-C 100 ns, 30 m/s, 1 DMRS, 10 dB): measured -7.5 dB, predicted -8.1 dB
+[PASS] DD from the true grid is close to perfect CSI (BLER, 2 dB): oracle 0.250, perfect CSI 0.285
+[PASS] DD is not worse than its own first pass (genie statistics): DD 0.427, LMMSE 0.455
+[PASS] DMRS-based CFO estimate recovers a known CFO (static channel, 40 dB): max error 8.2e-05 of the subcarrier spacing
+[PASS] Channel time correlation follows Clarke/Jakes (30 m/s, raw path gains): lag 3: 0.986 vs 0.986, lag 9: 0.879 vs 0.879, lag 13: 0.756 vs 0.756
+[PASS] 10% BLER threshold extraction: found 3.0000 dB (exact 3.0), never-reaching curve -> nan
+[PASS] 95% t-interval over 4 seeds: 1.3994 vs scipy 1.3996
+
+27/27 tests passed in 74 s
+[20:17:06] OK  Known-answer verification suite (27)  (1.3 min)
+
+======================================================================
+[20:17:06] START  Run-4 known-answer tests (7)
+[PASS] McNemar exact test (10 vs 2 discordant -> p = 0.0386), Holm, Spearman permutation: p 0.03857 (exact 0.03857); Holm [0.03, 0.06, 0.06]; rho 1.00, p 0.0005
+[PASS] Residual power = N0 on a channel without ISI, and recovers a known added interference: no ISI: 0.999 x N0; added 0.05, measured 0.0493; untouched symbol 1.000 x N0
+[PASS] Interference-aware perfect CSI = plain perfect CSI without ISI (frequency domain, 3 dB): BLER 0.012 vs 0.008
+[PASS] Fixed-block mode: exactly 96 blocks for every receiver and point, flags match the CSV: 10 rows, 10 flag arrays
+[PASS] Receivers see the same blocks: Sionna perfect CSI vs our chain, block by block: agreement 1.000, errors 28 vs 28
+[PASS] Analysis on synthetic data recovers thresholds and the planted outlier (seed 3, +1 dB): max threshold error 0.023 dB; outlier line found: True
+[PASS] Analysis on synthetic data without an outlier reports none (no false alarm): max threshold error 0.023 dB
+
+7/7 run-4 tests passed
+[20:17:52] OK  Run-4 known-answer tests (7)  (0.8 min)
+SKIP (done): Train neural 100k narrow seed 4
+SKIP (done): Train neural 100k narrow seed 5
+SKIP (done): Train neural 100k narrow seed 6
+SKIP (done): Train neural 100k narrow seed 7
+SKIP (done): Train neural 100k narrow seed 8
+SKIP (done): Train neural 100k narrow seed 9
+SKIP (done): validation score
+SKIP (done): isi oracle_tdlC_100ns
+SKIP (done): isi oracle_tdlC_1500ns
+SKIP (done): isi oracle_tdlC_2000ns
+SKIP (done): precision delay_tdlC_100ns seed 888
+SKIP (done): precision delay_tdlC_300ns seed 888
+SKIP (done): precision delay_tdlC_1500ns seed 888
+SKIP (done): precision delay_tdlC_2000ns seed 888
+
+======================================================================
+[20:17:52] START  precision profile_tdlA_1000ns seed 888
+     profile_tdlA_1000ns | Eb/N0   2.5 dB | BLER ls_lin_cfo=0.999  lmmse_empirical_cfo=0.769  dd_genie_cfo=0.689  nn100_narrow_s42=0.958  nn100_narrow_s1=0.967  nn100_narrow_s2=0.966  nn100_narrow_s3=0.967  nn100_narrow_s4=0.964  nn100_narrow_s5=0.965  nn100_narrow_s6=0.954  nn100_narrow_s7=0.966  nn100_narrow_s8=0.963  nn100_narrow_s9=0.965  nn100_wide_s42=0.785  nn100_wide_s1=0.798  nn100_wide_s2=0.772  nn100_wide_s3=0.792
+     profile_tdlA_1000ns | Eb/N0   3.0 dB | BLER ls_lin_cfo=0.967  lmmse_empirical_cfo=0.374  dd_genie_cfo=0.307  nn100_narrow_s42=0.839  nn100_narrow_s1=0.860  nn100_narrow_s2=0.863  nn100_narrow_s3=0.869  nn100_narrow_s4=0.856  nn100_narrow_s5=0.850  nn100_narrow_s6=0.821  nn100_narrow_s7=0.862  nn100_narrow_s8=0.858  nn100_narrow_s9=0.861  nn100_wide_s42=0.435  nn100_wide_s1=0.449  nn100_wide_s2=0.420  nn100_wide_s3=0.444
+     profile_tdlA_1000ns | Eb/N0   3.5 dB | BLER ls_lin_cfo=0.827  lmmse_empirical_cfo=0.128  dd_genie_cfo=0.101  nn100_narrow_s42=0.681  nn100_narrow_s1=0.706  nn100_narrow_s2=0.715  nn100_narrow_s3=0.733  nn100_narrow_s4=0.708  nn100_narrow_s5=0.688  nn100_narrow_s6=0.657  nn100_narrow_s7=0.711  nn100_narrow_s8=0.707  nn100_narrow_s9=0.718  nn100_wide_s42=0.186  nn100_wide_s1=0.199  nn100_wide_s2=0.178  nn100_wide_s3=0.192
+     profile_tdlA_1000ns | Eb/N0   4.0 dB | BLER ls_lin_cfo=0.622  lmmse_empirical_cfo=0.038  dd_genie_cfo=0.028  nn100_narrow_s42=0.529  nn100_narrow_s1=0.561  nn100_narrow_s2=0.568  nn100_narrow_s3=0.598  nn100_narrow_s4=0.563  nn100_narrow_s5=0.536  nn100_narrow_s6=0.505  nn100_narrow_s7=0.567  nn100_narrow_s8=0.567  nn100_narrow_s9=0.580  nn100_wide_s42=0.073  nn100_wide_s1=0.077  nn100_wide_s2=0.068  nn100_wide_s3=0.077
+     profile_tdlA_1000ns | Eb/N0   4.5 dB | BLER ls_lin_cfo=0.452  lmmse_empirical_cfo=0.011  dd_genie_cfo=0.007  nn100_narrow_s42=0.417  nn100_narrow_s1=0.443  nn100_narrow_s2=0.455  nn100_narrow_s3=0.490  nn100_narrow_s4=0.452  nn100_narrow_s5=0.416  nn100_narrow_s6=0.398  nn100_narrow_s7=0.453  nn100_narrow_s8=0.454  nn100_narrow_s9=0.469  nn100_wide_s42=0.027  nn100_wide_s1=0.031  nn100_wide_s2=0.024  nn100_wide_s3=0.028
+     profile_tdlA_1000ns | Eb/N0   5.0 dB | BLER ls_lin_cfo=0.323  lmmse_empirical_cfo=0.002  dd_genie_cfo=0.002  nn100_narrow_s42=0.316  nn100_narrow_s1=0.337  nn100_narrow_s2=0.352  nn100_narrow_s3=0.396  nn100_narrow_s4=0.349  nn100_narrow_s5=0.308  nn100_narrow_s6=0.299  nn100_narrow_s7=0.351  nn100_narrow_s8=0.357  nn100_narrow_s9=0.367  nn100_wide_s42=0.009  nn100_wide_s1=0.011  nn100_wide_s2=0.009  nn100_wide_s3=0.010
+     profile_tdlA_1000ns | Eb/N0   5.5 dB | BLER ls_lin_cfo=0.244  lmmse_empirical_cfo=0.001  dd_genie_cfo=0.000  nn100_narrow_s42=0.250  nn100_narrow_s1=0.265  nn100_narrow_s2=0.282  nn100_narrow_s3=0.325  nn100_narrow_s4=0.277  nn100_narrow_s5=0.241  nn100_narrow_s6=0.239  nn100_narrow_s7=0.279  nn100_narrow_s8=0.286  nn100_narrow_s9=0.295  nn100_wide_s42=0.004  nn100_wide_s1=0.005  nn100_wide_s2=0.004  nn100_wide_s3=0.004
+     profile_tdlA_1000ns | Eb/N0   6.0 dB | BLER ls_lin_cfo=0.186  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.202  nn100_narrow_s1=0.214  nn100_narrow_s2=0.230  nn100_narrow_s3=0.271  nn100_narrow_s4=0.226  nn100_narrow_s5=0.194  nn100_narrow_s6=0.194  nn100_narrow_s7=0.227  nn100_narrow_s8=0.238  nn100_narrow_s9=0.242  nn100_wide_s42=0.002  nn100_wide_s1=0.003  nn100_wide_s2=0.002  nn100_wide_s3=0.002
+     profile_tdlA_1000ns | Eb/N0   6.5 dB | BLER ls_lin_cfo=0.138  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.159  nn100_narrow_s1=0.167  nn100_narrow_s2=0.185  nn100_narrow_s3=0.225  nn100_narrow_s4=0.180  nn100_narrow_s5=0.149  nn100_narrow_s6=0.154  nn100_narrow_s7=0.179  nn100_narrow_s8=0.192  nn100_narrow_s9=0.197  nn100_wide_s42=0.001  nn100_wide_s1=0.001  nn100_wide_s2=0.001  nn100_wide_s3=0.001
+     profile_tdlA_1000ns | Eb/N0   7.0 dB | BLER ls_lin_cfo=0.115  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.131  nn100_narrow_s1=0.136  nn100_narrow_s2=0.154  nn100_narrow_s3=0.193  nn100_narrow_s4=0.150  nn100_narrow_s5=0.121  nn100_narrow_s6=0.129  nn100_narrow_s7=0.152  nn100_narrow_s8=0.164  nn100_narrow_s9=0.165  nn100_wide_s42=0.001  nn100_wide_s1=0.001  nn100_wide_s2=0.000  nn100_wide_s3=0.001
+     profile_tdlA_1000ns | Eb/N0   7.5 dB | BLER ls_lin_cfo=0.090  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.105  nn100_narrow_s1=0.111  nn100_narrow_s2=0.124  nn100_narrow_s3=0.158  nn100_narrow_s4=0.119  nn100_narrow_s5=0.096  nn100_narrow_s6=0.104  nn100_narrow_s7=0.121  nn100_narrow_s8=0.131  nn100_narrow_s9=0.132  nn100_wide_s42=0.000  nn100_wide_s1=0.000  nn100_wide_s2=0.000  nn100_wide_s3=0.000
+     profile_tdlA_1000ns | Eb/N0   8.0 dB | BLER ls_lin_cfo=0.075  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.089  nn100_narrow_s1=0.095  nn100_narrow_s2=0.104  nn100_narrow_s3=0.134  nn100_narrow_s4=0.102  nn100_narrow_s5=0.076  nn100_narrow_s6=0.090  nn100_narrow_s7=0.103  nn100_narrow_s8=0.112  nn100_narrow_s9=0.112  nn100_wide_s42=0.000  nn100_wide_s1=0.000  nn100_wide_s2=0.000  nn100_wide_s3=0.000
+     profile_tdlA_1000ns | Eb/N0   8.5 dB | BLER ls_lin_cfo=0.062  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.076  nn100_narrow_s1=0.080  nn100_narrow_s2=0.088  nn100_narrow_s3=0.119  nn100_narrow_s4=0.086  nn100_narrow_s5=0.065  nn100_narrow_s6=0.078  nn100_narrow_s7=0.088  nn100_narrow_s8=0.101  nn100_narrow_s9=0.095  nn100_wide_s42=0.000  nn100_wide_s1=0.000  nn100_wide_s2=0.000  nn100_wide_s3=0.000
+     profile_tdlA_1000ns | Eb/N0   9.0 dB | BLER ls_lin_cfo=0.054  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.065  nn100_narrow_s1=0.068  nn100_narrow_s2=0.077  nn100_narrow_s3=0.105  nn100_narrow_s4=0.075  nn100_narrow_s5=0.054  nn100_narrow_s6=0.066  nn100_narrow_s7=0.076  nn100_narrow_s8=0.088  nn100_narrow_s9=0.081  nn100_wide_s42=0.000  nn100_wide_s1=0.000  nn100_wide_s2=0.000  nn100_wide_s3=0.000
+     profile_tdlA_1000ns | Eb/N0   9.5 dB | BLER ls_lin_cfo=0.047  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.060  nn100_narrow_s1=0.061  nn100_narrow_s2=0.066  nn100_narrow_s3=0.092  nn100_narrow_s4=0.065  nn100_narrow_s5=0.046  nn100_narrow_s6=0.058  nn100_narrow_s7=0.067  nn100_narrow_s8=0.080  nn100_narrow_s9=0.071  nn100_wide_s42=0.000  nn100_wide_s1=0.000  nn100_wide_s2=0.000  nn100_wide_s3=0.000
+     profile_tdlA_1000ns | Eb/N0  10.0 dB | BLER ls_lin_cfo=0.043  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.051  nn100_narrow_s1=0.052  nn100_narrow_s2=0.059  nn100_narrow_s3=0.084  nn100_narrow_s4=0.057  nn100_narrow_s5=0.042  nn100_narrow_s6=0.051  nn100_narrow_s7=0.060  nn100_narrow_s8=0.071  nn100_narrow_s9=0.061  nn100_wide_s42=0.000  nn100_wide_s1=0.000  nn100_wide_s2=0.000  nn100_wide_s3=0.000
+     profile_tdlA_1000ns | Eb/N0  10.5 dB | BLER ls_lin_cfo=0.035  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.044  nn100_narrow_s1=0.044  nn100_narrow_s2=0.047  nn100_narrow_s3=0.070  nn100_narrow_s4=0.047  nn100_narrow_s5=0.035  nn100_narrow_s6=0.044  nn100_narrow_s7=0.051  nn100_narrow_s8=0.061  nn100_narrow_s9=0.052  nn100_wide_s42=0.000  nn100_wide_s1=0.000  nn100_wide_s2=0.000  nn100_wide_s3=0.000
+     profile_tdlA_1000ns | Eb/N0  11.0 dB | BLER ls_lin_cfo=0.034  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.041  nn100_narrow_s1=0.041  nn100_narrow_s2=0.048  nn100_narrow_s3=0.066  nn100_narrow_s4=0.044  nn100_narrow_s5=0.032  nn100_narrow_s6=0.042  nn100_narrow_s7=0.048  nn100_narrow_s8=0.058  nn100_narrow_s9=0.048  nn100_wide_s42=0.000  nn100_wide_s1=0.000  nn100_wide_s2=0.000  nn100_wide_s3=0.000
+[21:29:43] OK  precision profile_tdlA_1000ns seed 888  (71.9 min)
+
+======================================================================
+[21:29:43] START  precision profile_tdlB_1000ns seed 888
+     profile_tdlB_1000ns | Eb/N0   2.5 dB | BLER ls_lin_cfo=0.999  lmmse_empirical_cfo=0.850  dd_genie_cfo=0.790  nn100_narrow_s42=0.979  nn100_narrow_s1=0.983  nn100_narrow_s2=0.982  nn100_narrow_s3=0.982  nn100_narrow_s4=0.983  nn100_narrow_s5=0.980  nn100_narrow_s6=0.977  nn100_narrow_s7=0.983  nn100_narrow_s8=0.982  nn100_narrow_s9=0.982  nn100_wide_s42=0.861  nn100_wide_s1=0.866  nn100_wide_s2=0.849  nn100_wide_s3=0.861
+     profile_tdlB_1000ns | Eb/N0   3.0 dB | BLER ls_lin_cfo=0.973  lmmse_empirical_cfo=0.479  dd_genie_cfo=0.404  nn100_narrow_s42=0.898  nn100_narrow_s1=0.910  nn100_narrow_s2=0.914  nn100_narrow_s3=0.916  nn100_narrow_s4=0.914  nn100_narrow_s5=0.902  nn100_narrow_s6=0.885  nn100_narrow_s7=0.913  nn100_narrow_s8=0.910  nn100_narrow_s9=0.915  nn100_wide_s42=0.534  nn100_wide_s1=0.546  nn100_wide_s2=0.512  nn100_wide_s3=0.539
+     profile_tdlB_1000ns | Eb/N0   3.5 dB | BLER ls_lin_cfo=0.853  lmmse_empirical_cfo=0.181  dd_genie_cfo=0.144  nn100_narrow_s42=0.744  nn100_narrow_s1=0.768  nn100_narrow_s2=0.777  nn100_narrow_s3=0.792  nn100_narrow_s4=0.780  nn100_narrow_s5=0.750  nn100_narrow_s6=0.724  nn100_narrow_s7=0.774  nn100_narrow_s8=0.772  nn100_narrow_s9=0.782  nn100_wide_s42=0.232  nn100_wide_s1=0.245  nn100_wide_s2=0.221  nn100_wide_s3=0.242
+     profile_tdlB_1000ns | Eb/N0   4.0 dB | BLER ls_lin_cfo=0.653  lmmse_empirical_cfo=0.051  dd_genie_cfo=0.041  nn100_narrow_s42=0.567  nn100_narrow_s1=0.595  nn100_narrow_s2=0.606  nn100_narrow_s3=0.639  nn100_narrow_s4=0.613  nn100_narrow_s5=0.568  nn100_narrow_s6=0.538  nn100_narrow_s7=0.606  nn100_narrow_s8=0.605  nn100_narrow_s9=0.618  nn100_wide_s42=0.079  nn100_wide_s1=0.088  nn100_wide_s2=0.076  nn100_wide_s3=0.085
+     profile_tdlB_1000ns | Eb/N0   4.5 dB | BLER ls_lin_cfo=0.468  lmmse_empirical_cfo=0.015  dd_genie_cfo=0.012  nn100_narrow_s42=0.414  nn100_narrow_s1=0.440  nn100_narrow_s2=0.458  nn100_narrow_s3=0.502  nn100_narrow_s4=0.464  nn100_narrow_s5=0.413  nn100_narrow_s6=0.389  nn100_narrow_s7=0.453  nn100_narrow_s8=0.458  nn100_narrow_s9=0.472  nn100_wide_s42=0.030  nn100_wide_s1=0.033  nn100_wide_s2=0.028  nn100_wide_s3=0.032
+     profile_tdlB_1000ns | Eb/N0   5.0 dB | BLER ls_lin_cfo=0.315  lmmse_empirical_cfo=0.004  dd_genie_cfo=0.003  nn100_narrow_s42=0.293  nn100_narrow_s1=0.311  nn100_narrow_s2=0.329  nn100_narrow_s3=0.380  nn100_narrow_s4=0.334  nn100_narrow_s5=0.287  nn100_narrow_s6=0.268  nn100_narrow_s7=0.324  nn100_narrow_s8=0.337  nn100_narrow_s9=0.348  nn100_wide_s42=0.008  nn100_wide_s1=0.010  nn100_wide_s2=0.007  nn100_wide_s3=0.009
+     profile_tdlB_1000ns | Eb/N0   5.5 dB | BLER ls_lin_cfo=0.205  lmmse_empirical_cfo=0.002  dd_genie_cfo=0.001  nn100_narrow_s42=0.201  nn100_narrow_s1=0.212  nn100_narrow_s2=0.227  nn100_narrow_s3=0.279  nn100_narrow_s4=0.233  nn100_narrow_s5=0.192  nn100_narrow_s6=0.186  nn100_narrow_s7=0.226  nn100_narrow_s8=0.239  nn100_narrow_s9=0.246  nn100_wide_s42=0.003  nn100_wide_s1=0.004  nn100_wide_s2=0.003  nn100_wide_s3=0.004
+     profile_tdlB_1000ns | Eb/N0   6.0 dB | BLER ls_lin_cfo=0.134  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.140  nn100_narrow_s1=0.148  nn100_narrow_s2=0.163  nn100_narrow_s3=0.210  nn100_narrow_s4=0.163  nn100_narrow_s5=0.131  nn100_narrow_s6=0.132  nn100_narrow_s7=0.161  nn100_narrow_s8=0.173  nn100_narrow_s9=0.175  nn100_wide_s42=0.000  nn100_wide_s1=0.001  nn100_wide_s2=0.000  nn100_wide_s3=0.000
+     profile_tdlB_1000ns | Eb/N0   6.5 dB | BLER ls_lin_cfo=0.088  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.098  nn100_narrow_s1=0.097  nn100_narrow_s2=0.111  nn100_narrow_s3=0.157  nn100_narrow_s4=0.116  nn100_narrow_s5=0.089  nn100_narrow_s6=0.091  nn100_narrow_s7=0.113  nn100_narrow_s8=0.123  nn100_narrow_s9=0.124  nn100_wide_s42=0.000  nn100_wide_s1=0.000  nn100_wide_s2=0.000  nn100_wide_s3=0.000
+     profile_tdlB_1000ns | Eb/N0   7.0 dB | BLER ls_lin_cfo=0.065  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.074  nn100_narrow_s1=0.075  nn100_narrow_s2=0.086  nn100_narrow_s3=0.128  nn100_narrow_s4=0.088  nn100_narrow_s5=0.066  nn100_narrow_s6=0.071  nn100_narrow_s7=0.088  nn100_narrow_s8=0.099  nn100_narrow_s9=0.096  nn100_wide_s42=0.000  nn100_wide_s1=0.000  nn100_wide_s2=0.000  nn100_wide_s3=0.000
+     profile_tdlB_1000ns | Eb/N0   7.5 dB | BLER ls_lin_cfo=0.046  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.053  nn100_narrow_s1=0.054  nn100_narrow_s2=0.062  nn100_narrow_s3=0.094  nn100_narrow_s4=0.062  nn100_narrow_s5=0.047  nn100_narrow_s6=0.052  nn100_narrow_s7=0.062  nn100_narrow_s8=0.072  nn100_narrow_s9=0.068  nn100_wide_s42=0.000  nn100_wide_s1=0.000  nn100_wide_s2=0.000  nn100_wide_s3=0.000
+     profile_tdlB_1000ns | Eb/N0   8.0 dB | BLER ls_lin_cfo=0.032  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.043  nn100_narrow_s1=0.044  nn100_narrow_s2=0.050  nn100_narrow_s3=0.077  nn100_narrow_s4=0.052  nn100_narrow_s5=0.038  nn100_narrow_s6=0.044  nn100_narrow_s7=0.051  nn100_narrow_s8=0.059  nn100_narrow_s9=0.056  nn100_wide_s42=0.000  nn100_wide_s1=0.000  nn100_wide_s2=0.000  nn100_wide_s3=0.000
+     profile_tdlB_1000ns | Eb/N0   8.5 dB | BLER ls_lin_cfo=0.027  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.034  nn100_narrow_s1=0.034  nn100_narrow_s2=0.038  nn100_narrow_s3=0.061  nn100_narrow_s4=0.038  nn100_narrow_s5=0.028  nn100_narrow_s6=0.033  nn100_narrow_s7=0.042  nn100_narrow_s8=0.045  nn100_narrow_s9=0.041  nn100_wide_s42=0.000  nn100_wide_s1=0.000  nn100_wide_s2=0.000  nn100_wide_s3=0.000
+     profile_tdlB_1000ns | Eb/N0   9.0 dB | BLER ls_lin_cfo=0.021  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.029  nn100_narrow_s1=0.028  nn100_narrow_s2=0.030  nn100_narrow_s3=0.050  nn100_narrow_s4=0.031  nn100_narrow_s5=0.023  nn100_narrow_s6=0.028  nn100_narrow_s7=0.033  nn100_narrow_s8=0.038  nn100_narrow_s9=0.034  nn100_wide_s42=0.000  nn100_wide_s1=0.000  nn100_wide_s2=0.000  nn100_wide_s3=0.000
+[22:24:15] OK  precision profile_tdlB_1000ns seed 888  (54.5 min)
+
+======================================================================
+[22:24:15] START  precision delay_tdlC_100ns seed 999
+        delay_tdlC_100ns | Eb/N0   1.5 dB | BLER ls_lin_cfo=1.000  lmmse_empirical_cfo=0.967  dd_genie_cfo=0.963  nn100_narrow_s42=0.964  nn100_narrow_s1=0.965  nn100_narrow_s2=0.964  nn100_narrow_s3=0.963  nn100_narrow_s4=0.962  nn100_narrow_s5=0.963  nn100_narrow_s6=0.962  nn100_narrow_s7=0.965  nn100_narrow_s8=0.965  nn100_narrow_s9=0.960  nn100_wide_s42=0.967  nn100_wide_s1=0.966  nn100_wide_s2=0.966  nn100_wide_s3=0.966
+        delay_tdlC_100ns | Eb/N0   2.0 dB | BLER ls_lin_cfo=0.997  lmmse_empirical_cfo=0.511  dd_genie_cfo=0.477  nn100_narrow_s42=0.515  nn100_narrow_s1=0.525  nn100_narrow_s2=0.512  nn100_narrow_s3=0.512  nn100_narrow_s4=0.513  nn100_narrow_s5=0.517  nn100_narrow_s6=0.512  nn100_narrow_s7=0.514  nn100_narrow_s8=0.515  nn100_narrow_s9=0.507  nn100_wide_s42=0.531  nn100_wide_s1=0.530  nn100_wide_s2=0.524  nn100_wide_s3=0.528
+        delay_tdlC_100ns | Eb/N0   2.5 dB | BLER ls_lin_cfo=0.792  lmmse_empirical_cfo=0.080  dd_genie_cfo=0.067  nn100_narrow_s42=0.085  nn100_narrow_s1=0.085  nn100_narrow_s2=0.084  nn100_narrow_s3=0.084  nn100_narrow_s4=0.084  nn100_narrow_s5=0.083  nn100_narrow_s6=0.084  nn100_narrow_s7=0.083  nn100_narrow_s8=0.083  nn100_narrow_s9=0.081  nn100_wide_s42=0.086  nn100_wide_s1=0.087  nn100_wide_s2=0.086  nn100_wide_s3=0.087
+        delay_tdlC_100ns | Eb/N0   3.0 dB | BLER ls_lin_cfo=0.220  lmmse_empirical_cfo=0.017  dd_genie_cfo=0.014  nn100_narrow_s42=0.017  nn100_narrow_s1=0.017  nn100_narrow_s2=0.016  nn100_narrow_s3=0.017  nn100_narrow_s4=0.017  nn100_narrow_s5=0.017  nn100_narrow_s6=0.016  nn100_narrow_s7=0.016  nn100_narrow_s8=0.017  nn100_narrow_s9=0.016  nn100_wide_s42=0.017  nn100_wide_s1=0.017  nn100_wide_s2=0.016  nn100_wide_s3=0.016
+        delay_tdlC_100ns | Eb/N0   3.5 dB | BLER ls_lin_cfo=0.035  lmmse_empirical_cfo=0.004  dd_genie_cfo=0.004  nn100_narrow_s42=0.004  nn100_narrow_s1=0.004  nn100_narrow_s2=0.004  nn100_narrow_s3=0.004  nn100_narrow_s4=0.004  nn100_narrow_s5=0.004  nn100_narrow_s6=0.004  nn100_narrow_s7=0.004  nn100_narrow_s8=0.004  nn100_narrow_s9=0.004  nn100_wide_s42=0.004  nn100_wide_s1=0.004  nn100_wide_s2=0.004  nn100_wide_s3=0.005
+        delay_tdlC_100ns | Eb/N0   4.0 dB | BLER ls_lin_cfo=0.008  lmmse_empirical_cfo=0.002  dd_genie_cfo=0.002  nn100_narrow_s42=0.002  nn100_narrow_s1=0.002  nn100_narrow_s2=0.002  nn100_narrow_s3=0.002  nn100_narrow_s4=0.002  nn100_narrow_s5=0.002  nn100_narrow_s6=0.002  nn100_narrow_s7=0.002  nn100_narrow_s8=0.002  nn100_narrow_s9=0.002  nn100_wide_s42=0.002  nn100_wide_s1=0.002  nn100_wide_s2=0.002  nn100_wide_s3=0.002
+[22:50:12] OK  precision delay_tdlC_100ns seed 999  (25.9 min)
+
+======================================================================
+[22:50:12] START  precision delay_tdlC_300ns seed 999
+        delay_tdlC_300ns | Eb/N0   2.0 dB | BLER ls_lin_cfo=1.000  lmmse_empirical_cfo=0.787  dd_genie_cfo=0.743  nn100_narrow_s42=0.822  nn100_narrow_s1=0.824  nn100_narrow_s2=0.822  nn100_narrow_s3=0.806  nn100_narrow_s4=0.816  nn100_narrow_s5=0.818  nn100_narrow_s6=0.819  nn100_narrow_s7=0.822  nn100_narrow_s8=0.819  nn100_narrow_s9=0.811  nn100_wide_s42=0.765  nn100_wide_s1=0.780  nn100_wide_s2=0.761  nn100_wide_s3=0.771
+        delay_tdlC_300ns | Eb/N0   2.5 dB | BLER ls_lin_cfo=0.917  lmmse_empirical_cfo=0.296  dd_genie_cfo=0.253  nn100_narrow_s42=0.372  nn100_narrow_s1=0.378  nn100_narrow_s2=0.379  nn100_narrow_s3=0.369  nn100_narrow_s4=0.378  nn100_narrow_s5=0.376  nn100_narrow_s6=0.370  nn100_narrow_s7=0.378  nn100_narrow_s8=0.378  nn100_narrow_s9=0.370  nn100_wide_s42=0.290  nn100_wide_s1=0.303  nn100_wide_s2=0.289  nn100_wide_s3=0.293
+        delay_tdlC_300ns | Eb/N0   3.0 dB | BLER ls_lin_cfo=0.473  lmmse_empirical_cfo=0.083  dd_genie_cfo=0.072  nn100_narrow_s42=0.127  nn100_narrow_s1=0.130  nn100_narrow_s2=0.128  nn100_narrow_s3=0.131  nn100_narrow_s4=0.133  nn100_narrow_s5=0.129  nn100_narrow_s6=0.122  nn100_narrow_s7=0.131  nn100_narrow_s8=0.132  nn100_narrow_s9=0.129  nn100_wide_s42=0.081  nn100_wide_s1=0.083  nn100_wide_s2=0.082  nn100_wide_s3=0.083
+        delay_tdlC_300ns | Eb/N0   3.5 dB | BLER ls_lin_cfo=0.155  lmmse_empirical_cfo=0.033  dd_genie_cfo=0.030  nn100_narrow_s42=0.049  nn100_narrow_s1=0.050  nn100_narrow_s2=0.051  nn100_narrow_s3=0.053  nn100_narrow_s4=0.051  nn100_narrow_s5=0.050  nn100_narrow_s6=0.047  nn100_narrow_s7=0.051  nn100_narrow_s8=0.050  nn100_narrow_s9=0.051  nn100_wide_s42=0.033  nn100_wide_s1=0.035  nn100_wide_s2=0.033  nn100_wide_s3=0.033
+        delay_tdlC_300ns | Eb/N0   4.0 dB | BLER ls_lin_cfo=0.048  lmmse_empirical_cfo=0.009  dd_genie_cfo=0.008  nn100_narrow_s42=0.017  nn100_narrow_s1=0.016  nn100_narrow_s2=0.016  nn100_narrow_s3=0.020  nn100_narrow_s4=0.020  nn100_narrow_s5=0.017  nn100_narrow_s6=0.016  nn100_narrow_s7=0.017  nn100_narrow_s8=0.017  nn100_narrow_s9=0.018  nn100_wide_s42=0.009  nn100_wide_s1=0.010  nn100_wide_s2=0.009  nn100_wide_s3=0.009
+        delay_tdlC_300ns | Eb/N0   4.5 dB | BLER ls_lin_cfo=0.021  lmmse_empirical_cfo=0.004  dd_genie_cfo=0.004  nn100_narrow_s42=0.008  nn100_narrow_s1=0.008  nn100_narrow_s2=0.009  nn100_narrow_s3=0.010  nn100_narrow_s4=0.009  nn100_narrow_s5=0.009  nn100_narrow_s6=0.007  nn100_narrow_s7=0.008  nn100_narrow_s8=0.009  nn100_narrow_s9=0.008  nn100_wide_s42=0.005  nn100_wide_s1=0.004  nn100_wide_s2=0.005  nn100_wide_s3=0.005
+[23:14:50] OK  precision delay_tdlC_300ns seed 999  (24.6 min)
+
+======================================================================
+[23:14:50] START  precision delay_tdlC_1500ns seed 999
+       delay_tdlC_1500ns | Eb/N0   3.5 dB | BLER ls_lin_cfo=0.963  lmmse_empirical_cfo=0.340  dd_genie_cfo=0.282  nn100_narrow_s42=0.804  nn100_narrow_s1=0.829  nn100_narrow_s2=0.838  nn100_narrow_s3=0.850  nn100_narrow_s4=0.827  nn100_narrow_s5=0.806  nn100_narrow_s6=0.775  nn100_narrow_s7=0.835  nn100_narrow_s8=0.827  nn100_narrow_s9=0.837  nn100_wide_s42=0.513  nn100_wide_s1=0.519  nn100_wide_s2=0.503  nn100_wide_s3=0.511
+       delay_tdlC_1500ns | Eb/N0   4.0 dB | BLER ls_lin_cfo=0.847  lmmse_empirical_cfo=0.141  dd_genie_cfo=0.112  nn100_narrow_s42=0.614  nn100_narrow_s1=0.649  nn100_narrow_s2=0.658  nn100_narrow_s3=0.687  nn100_narrow_s4=0.649  nn100_narrow_s5=0.622  nn100_narrow_s6=0.582  nn100_narrow_s7=0.653  nn100_narrow_s8=0.650  nn100_narrow_s9=0.660  nn100_wide_s42=0.287  nn100_wide_s1=0.291  nn100_wide_s2=0.280  nn100_wide_s3=0.289
+       delay_tdlC_1500ns | Eb/N0   4.5 dB | BLER ls_lin_cfo=0.671  lmmse_empirical_cfo=0.051  dd_genie_cfo=0.039  nn100_narrow_s42=0.450  nn100_narrow_s1=0.477  nn100_narrow_s2=0.490  nn100_narrow_s3=0.535  nn100_narrow_s4=0.486  nn100_narrow_s5=0.450  nn100_narrow_s6=0.424  nn100_narrow_s7=0.483  nn100_narrow_s8=0.487  nn100_narrow_s9=0.500  nn100_wide_s42=0.156  nn100_wide_s1=0.161  nn100_wide_s2=0.155  nn100_wide_s3=0.157
+       delay_tdlC_1500ns | Eb/N0   5.0 dB | BLER ls_lin_cfo=0.493  lmmse_empirical_cfo=0.019  dd_genie_cfo=0.015  nn100_narrow_s42=0.318  nn100_narrow_s1=0.337  nn100_narrow_s2=0.351  nn100_narrow_s3=0.402  nn100_narrow_s4=0.351  nn100_narrow_s5=0.313  nn100_narrow_s6=0.297  nn100_narrow_s7=0.344  nn100_narrow_s8=0.350  nn100_narrow_s9=0.362  nn100_wide_s42=0.078  nn100_wide_s1=0.083  nn100_wide_s2=0.079  nn100_wide_s3=0.080
+       delay_tdlC_1500ns | Eb/N0   5.5 dB | BLER ls_lin_cfo=0.357  lmmse_empirical_cfo=0.005  dd_genie_cfo=0.003  nn100_narrow_s42=0.227  nn100_narrow_s1=0.237  nn100_narrow_s2=0.249  nn100_narrow_s3=0.298  nn100_narrow_s4=0.248  nn100_narrow_s5=0.219  nn100_narrow_s6=0.210  nn100_narrow_s7=0.241  nn100_narrow_s8=0.248  nn100_narrow_s9=0.255  nn100_wide_s42=0.043  nn100_wide_s1=0.044  nn100_wide_s2=0.041  nn100_wide_s3=0.042
+       delay_tdlC_1500ns | Eb/N0   6.0 dB | BLER ls_lin_cfo=0.241  lmmse_empirical_cfo=0.002  dd_genie_cfo=0.001  nn100_narrow_s42=0.155  nn100_narrow_s1=0.163  nn100_narrow_s2=0.171  nn100_narrow_s3=0.216  nn100_narrow_s4=0.173  nn100_narrow_s5=0.150  nn100_narrow_s6=0.147  nn100_narrow_s7=0.169  nn100_narrow_s8=0.176  nn100_narrow_s9=0.179  nn100_wide_s42=0.024  nn100_wide_s1=0.025  nn100_wide_s2=0.024  nn100_wide_s3=0.023
+       delay_tdlC_1500ns | Eb/N0   6.5 dB | BLER ls_lin_cfo=0.176  lmmse_empirical_cfo=0.001  dd_genie_cfo=0.001  nn100_narrow_s42=0.113  nn100_narrow_s1=0.119  nn100_narrow_s2=0.129  nn100_narrow_s3=0.164  nn100_narrow_s4=0.127  nn100_narrow_s5=0.107  nn100_narrow_s6=0.107  nn100_narrow_s7=0.123  nn100_narrow_s8=0.131  nn100_narrow_s9=0.132  nn100_wide_s42=0.014  nn100_wide_s1=0.014  nn100_wide_s2=0.014  nn100_wide_s3=0.013
+       delay_tdlC_1500ns | Eb/N0   7.0 dB | BLER ls_lin_cfo=0.129  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.085  nn100_narrow_s1=0.087  nn100_narrow_s2=0.096  nn100_narrow_s3=0.126  nn100_narrow_s4=0.093  nn100_narrow_s5=0.080  nn100_narrow_s6=0.081  nn100_narrow_s7=0.090  nn100_narrow_s8=0.100  nn100_narrow_s9=0.098  nn100_wide_s42=0.008  nn100_wide_s1=0.008  nn100_wide_s2=0.008  nn100_wide_s3=0.008
+       delay_tdlC_1500ns | Eb/N0   7.5 dB | BLER ls_lin_cfo=0.094  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.069  nn100_narrow_s1=0.070  nn100_narrow_s2=0.075  nn100_narrow_s3=0.098  nn100_narrow_s4=0.074  nn100_narrow_s5=0.064  nn100_narrow_s6=0.065  nn100_narrow_s7=0.074  nn100_narrow_s8=0.079  nn100_narrow_s9=0.077  nn100_wide_s42=0.007  nn100_wide_s1=0.006  nn100_wide_s2=0.007  nn100_wide_s3=0.007
+       delay_tdlC_1500ns | Eb/N0   8.0 dB | BLER ls_lin_cfo=0.075  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.050  nn100_narrow_s1=0.051  nn100_narrow_s2=0.054  nn100_narrow_s3=0.074  nn100_narrow_s4=0.055  nn100_narrow_s5=0.046  nn100_narrow_s6=0.048  nn100_narrow_s7=0.052  nn100_narrow_s8=0.057  nn100_narrow_s9=0.056  nn100_wide_s42=0.004  nn100_wide_s1=0.004  nn100_wide_s2=0.004  nn100_wide_s3=0.004
+       delay_tdlC_1500ns | Eb/N0   8.5 dB | BLER ls_lin_cfo=0.058  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.042  nn100_narrow_s1=0.040  nn100_narrow_s2=0.044  nn100_narrow_s3=0.061  nn100_narrow_s4=0.044  nn100_narrow_s5=0.037  nn100_narrow_s6=0.039  nn100_narrow_s7=0.042  nn100_narrow_s8=0.047  nn100_narrow_s9=0.046  nn100_wide_s42=0.003  nn100_wide_s1=0.003  nn100_wide_s2=0.003  nn100_wide_s3=0.002
+       delay_tdlC_1500ns | Eb/N0   9.0 dB | BLER ls_lin_cfo=0.044  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.032  nn100_narrow_s1=0.032  nn100_narrow_s2=0.036  nn100_narrow_s3=0.049  nn100_narrow_s4=0.034  nn100_narrow_s5=0.028  nn100_narrow_s6=0.030  nn100_narrow_s7=0.033  nn100_narrow_s8=0.037  nn100_narrow_s9=0.036  nn100_wide_s42=0.002  nn100_wide_s1=0.002  nn100_wide_s2=0.002  nn100_wide_s3=0.002
+[23:59:22] OK  precision delay_tdlC_1500ns seed 999  (44.5 min)
+
+======================================================================
+[23:59:22] START  precision delay_tdlC_2000ns seed 999
+       delay_tdlC_2000ns | Eb/N0   3.5 dB | BLER ls_lin_cfo=0.994  lmmse_empirical_cfo=0.469  dd_genie_cfo=0.391  nn100_narrow_s42=0.934  nn100_narrow_s1=0.950  nn100_narrow_s2=0.956  nn100_narrow_s3=0.961  nn100_narrow_s4=0.950  nn100_narrow_s5=0.939  nn100_narrow_s6=0.918  nn100_narrow_s7=0.956  nn100_narrow_s8=0.952  nn100_narrow_s9=0.955  nn100_wide_s42=0.672  nn100_wide_s1=0.686  nn100_wide_s2=0.662  nn100_wide_s3=0.679
+       delay_tdlC_2000ns | Eb/N0   4.0 dB | BLER ls_lin_cfo=0.960  lmmse_empirical_cfo=0.216  dd_genie_cfo=0.166  nn100_narrow_s42=0.828  nn100_narrow_s1=0.856  nn100_narrow_s2=0.872  nn100_narrow_s3=0.890  nn100_narrow_s4=0.858  nn100_narrow_s5=0.834  nn100_narrow_s6=0.805  nn100_narrow_s7=0.868  nn100_narrow_s8=0.867  nn100_narrow_s9=0.872  nn100_wide_s42=0.425  nn100_wide_s1=0.438  nn100_wide_s2=0.416  nn100_wide_s3=0.433
+       delay_tdlC_2000ns | Eb/N0   4.5 dB | BLER ls_lin_cfo=0.892  lmmse_empirical_cfo=0.087  dd_genie_cfo=0.065  nn100_narrow_s42=0.711  nn100_narrow_s1=0.742  nn100_narrow_s2=0.763  nn100_narrow_s3=0.803  nn100_narrow_s4=0.750  nn100_narrow_s5=0.712  nn100_narrow_s6=0.683  nn100_narrow_s7=0.759  nn100_narrow_s8=0.759  nn100_narrow_s9=0.766  nn100_wide_s42=0.259  nn100_wide_s1=0.270  nn100_wide_s2=0.254  nn100_wide_s3=0.263
+       delay_tdlC_2000ns | Eb/N0   5.0 dB | BLER ls_lin_cfo=0.775  lmmse_empirical_cfo=0.032  dd_genie_cfo=0.024  nn100_narrow_s42=0.574  nn100_narrow_s1=0.601  nn100_narrow_s2=0.629  nn100_narrow_s3=0.684  nn100_narrow_s4=0.613  nn100_narrow_s5=0.567  nn100_narrow_s6=0.546  nn100_narrow_s7=0.619  nn100_narrow_s8=0.630  nn100_narrow_s9=0.636  nn100_wide_s42=0.152  nn100_wide_s1=0.158  nn100_wide_s2=0.146  nn100_wide_s3=0.156
+       delay_tdlC_2000ns | Eb/N0   5.5 dB | BLER ls_lin_cfo=0.647  lmmse_empirical_cfo=0.012  dd_genie_cfo=0.009  nn100_narrow_s42=0.463  nn100_narrow_s1=0.488  nn100_narrow_s2=0.513  nn100_narrow_s3=0.575  nn100_narrow_s4=0.501  nn100_narrow_s5=0.459  nn100_narrow_s6=0.442  nn100_narrow_s7=0.507  nn100_narrow_s8=0.517  nn100_narrow_s9=0.521  nn100_wide_s42=0.092  nn100_wide_s1=0.100  nn100_wide_s2=0.090  nn100_wide_s3=0.095
+       delay_tdlC_2000ns | Eb/N0   6.0 dB | BLER ls_lin_cfo=0.531  lmmse_empirical_cfo=0.004  dd_genie_cfo=0.004  nn100_narrow_s42=0.362  nn100_narrow_s1=0.383  nn100_narrow_s2=0.406  nn100_narrow_s3=0.480  nn100_narrow_s4=0.396  nn100_narrow_s5=0.351  nn100_narrow_s6=0.349  nn100_narrow_s7=0.398  nn100_narrow_s8=0.417  nn100_narrow_s9=0.420  nn100_wide_s42=0.054  nn100_wide_s1=0.056  nn100_wide_s2=0.052  nn100_wide_s3=0.056
+       delay_tdlC_2000ns | Eb/N0   6.5 dB | BLER ls_lin_cfo=0.432  lmmse_empirical_cfo=0.001  dd_genie_cfo=0.001  nn100_narrow_s42=0.295  nn100_narrow_s1=0.308  nn100_narrow_s2=0.325  nn100_narrow_s3=0.396  nn100_narrow_s4=0.319  nn100_narrow_s5=0.281  nn100_narrow_s6=0.282  nn100_narrow_s7=0.323  nn100_narrow_s8=0.338  nn100_narrow_s9=0.339  nn100_wide_s42=0.036  nn100_wide_s1=0.037  nn100_wide_s2=0.033  nn100_wide_s3=0.034
+       delay_tdlC_2000ns | Eb/N0   7.0 dB | BLER ls_lin_cfo=0.354  lmmse_empirical_cfo=0.001  dd_genie_cfo=0.000  nn100_narrow_s42=0.239  nn100_narrow_s1=0.248  nn100_narrow_s2=0.268  nn100_narrow_s3=0.333  nn100_narrow_s4=0.260  nn100_narrow_s5=0.227  nn100_narrow_s6=0.234  nn100_narrow_s7=0.263  nn100_narrow_s8=0.278  nn100_narrow_s9=0.278  nn100_wide_s42=0.024  nn100_wide_s1=0.026  nn100_wide_s2=0.023  nn100_wide_s3=0.024
+       delay_tdlC_2000ns | Eb/N0   7.5 dB | BLER ls_lin_cfo=0.285  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.196  nn100_narrow_s1=0.201  nn100_narrow_s2=0.216  nn100_narrow_s3=0.273  nn100_narrow_s4=0.212  nn100_narrow_s5=0.180  nn100_narrow_s6=0.189  nn100_narrow_s7=0.210  nn100_narrow_s8=0.229  nn100_narrow_s9=0.227  nn100_wide_s42=0.018  nn100_wide_s1=0.020  nn100_wide_s2=0.017  nn100_wide_s3=0.019
+       delay_tdlC_2000ns | Eb/N0   8.0 dB | BLER ls_lin_cfo=0.239  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.167  nn100_narrow_s1=0.169  nn100_narrow_s2=0.187  nn100_narrow_s3=0.242  nn100_narrow_s4=0.182  nn100_narrow_s5=0.151  nn100_narrow_s6=0.164  nn100_narrow_s7=0.180  nn100_narrow_s8=0.200  nn100_narrow_s9=0.195  nn100_wide_s42=0.012  nn100_wide_s1=0.013  nn100_wide_s2=0.012  nn100_wide_s3=0.013
+       delay_tdlC_2000ns | Eb/N0   8.5 dB | BLER ls_lin_cfo=0.195  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.136  nn100_narrow_s1=0.140  nn100_narrow_s2=0.150  nn100_narrow_s3=0.199  nn100_narrow_s4=0.149  nn100_narrow_s5=0.122  nn100_narrow_s6=0.135  nn100_narrow_s7=0.149  nn100_narrow_s8=0.163  nn100_narrow_s9=0.157  nn100_wide_s42=0.009  nn100_wide_s1=0.010  nn100_wide_s2=0.009  nn100_wide_s3=0.010
+       delay_tdlC_2000ns | Eb/N0   9.0 dB | BLER ls_lin_cfo=0.164  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.115  nn100_narrow_s1=0.118  nn100_narrow_s2=0.127  nn100_narrow_s3=0.171  nn100_narrow_s4=0.124  nn100_narrow_s5=0.101  nn100_narrow_s6=0.112  nn100_narrow_s7=0.124  nn100_narrow_s8=0.139  nn100_narrow_s9=0.129  nn100_wide_s42=0.006  nn100_wide_s1=0.006  nn100_wide_s2=0.006  nn100_wide_s3=0.007
+       delay_tdlC_2000ns | Eb/N0   9.5 dB | BLER ls_lin_cfo=0.137  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.094  nn100_narrow_s1=0.096  nn100_narrow_s2=0.104  nn100_narrow_s3=0.142  nn100_narrow_s4=0.104  nn100_narrow_s5=0.083  nn100_narrow_s6=0.092  nn100_narrow_s7=0.100  nn100_narrow_s8=0.115  nn100_narrow_s9=0.107  nn100_wide_s42=0.004  nn100_wide_s1=0.004  nn100_wide_s2=0.004  nn100_wide_s3=0.004
+       delay_tdlC_2000ns | Eb/N0  10.0 dB | BLER ls_lin_cfo=0.123  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.084  nn100_narrow_s1=0.088  nn100_narrow_s2=0.095  nn100_narrow_s3=0.134  nn100_narrow_s4=0.092  nn100_narrow_s5=0.072  nn100_narrow_s6=0.085  nn100_narrow_s7=0.092  nn100_narrow_s8=0.107  nn100_narrow_s9=0.096  nn100_wide_s42=0.004  nn100_wide_s1=0.004  nn100_wide_s2=0.003  nn100_wide_s3=0.004
+       delay_tdlC_2000ns | Eb/N0  10.5 dB | BLER ls_lin_cfo=0.107  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.075  nn100_narrow_s1=0.077  nn100_narrow_s2=0.082  nn100_narrow_s3=0.113  nn100_narrow_s4=0.079  nn100_narrow_s5=0.063  nn100_narrow_s6=0.074  nn100_narrow_s7=0.080  nn100_narrow_s8=0.093  nn100_narrow_s9=0.083  nn100_wide_s42=0.003  nn100_wide_s1=0.004  nn100_wide_s2=0.003  nn100_wide_s3=0.003
+       delay_tdlC_2000ns | Eb/N0  11.0 dB | BLER ls_lin_cfo=0.098  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.071  nn100_narrow_s1=0.070  nn100_narrow_s2=0.075  nn100_narrow_s3=0.102  nn100_narrow_s4=0.073  nn100_narrow_s5=0.059  nn100_narrow_s6=0.070  nn100_narrow_s7=0.076  nn100_narrow_s8=0.087  nn100_narrow_s9=0.076  nn100_wide_s42=0.003  nn100_wide_s1=0.003  nn100_wide_s2=0.003  nn100_wide_s3=0.003
+       delay_tdlC_2000ns | Eb/N0  11.5 dB | BLER ls_lin_cfo=0.088  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.063  nn100_narrow_s1=0.063  nn100_narrow_s2=0.066  nn100_narrow_s3=0.092  nn100_narrow_s4=0.064  nn100_narrow_s5=0.052  nn100_narrow_s6=0.061  nn100_narrow_s7=0.068  nn100_narrow_s8=0.078  nn100_narrow_s9=0.065  nn100_wide_s42=0.003  nn100_wide_s1=0.003  nn100_wide_s2=0.003  nn100_wide_s3=0.002
+       delay_tdlC_2000ns | Eb/N0  12.0 dB | BLER ls_lin_cfo=0.079  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.056  nn100_narrow_s1=0.055  nn100_narrow_s2=0.059  nn100_narrow_s3=0.081  nn100_narrow_s4=0.056  nn100_narrow_s5=0.047  nn100_narrow_s6=0.055  nn100_narrow_s7=0.060  nn100_narrow_s8=0.069  nn100_narrow_s9=0.060  nn100_wide_s42=0.003  nn100_wide_s1=0.003  nn100_wide_s2=0.003  nn100_wide_s3=0.003
+       delay_tdlC_2000ns | Eb/N0  12.5 dB | BLER ls_lin_cfo=0.078  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.054  nn100_narrow_s1=0.054  nn100_narrow_s2=0.057  nn100_narrow_s3=0.081  nn100_narrow_s4=0.053  nn100_narrow_s5=0.043  nn100_narrow_s6=0.053  nn100_narrow_s7=0.061  nn100_narrow_s8=0.071  nn100_narrow_s9=0.056  nn100_wide_s42=0.001  nn100_wide_s1=0.001  nn100_wide_s2=0.001  nn100_wide_s3=0.001
+[01:07:58] OK  precision delay_tdlC_2000ns seed 999  (68.6 min)
+
+======================================================================
+[01:07:58] START  precision profile_tdlA_1000ns seed 999
+     profile_tdlA_1000ns | Eb/N0   2.5 dB | BLER ls_lin_cfo=0.999  lmmse_empirical_cfo=0.758  dd_genie_cfo=0.685  nn100_narrow_s42=0.958  nn100_narrow_s1=0.964  nn100_narrow_s2=0.965  nn100_narrow_s3=0.965  nn100_narrow_s4=0.964  nn100_narrow_s5=0.962  nn100_narrow_s6=0.951  nn100_narrow_s7=0.966  nn100_narrow_s8=0.964  nn100_narrow_s9=0.963  nn100_wide_s42=0.783  nn100_wide_s1=0.795  nn100_wide_s2=0.771  nn100_wide_s3=0.787
+     profile_tdlA_1000ns | Eb/N0   3.0 dB | BLER ls_lin_cfo=0.966  lmmse_empirical_cfo=0.374  dd_genie_cfo=0.307  nn100_narrow_s42=0.836  nn100_narrow_s1=0.853  nn100_narrow_s2=0.858  nn100_narrow_s3=0.865  nn100_narrow_s4=0.850  nn100_narrow_s5=0.842  nn100_narrow_s6=0.815  nn100_narrow_s7=0.862  nn100_narrow_s8=0.851  nn100_narrow_s9=0.858  nn100_wide_s42=0.435  nn100_wide_s1=0.448  nn100_wide_s2=0.416  nn100_wide_s3=0.443
+     profile_tdlA_1000ns | Eb/N0   3.5 dB | BLER ls_lin_cfo=0.826  lmmse_empirical_cfo=0.125  dd_genie_cfo=0.097  nn100_narrow_s42=0.676  nn100_narrow_s1=0.707  nn100_narrow_s2=0.712  nn100_narrow_s3=0.729  nn100_narrow_s4=0.702  nn100_narrow_s5=0.682  nn100_narrow_s6=0.652  nn100_narrow_s7=0.711  nn100_narrow_s8=0.704  nn100_narrow_s9=0.716  nn100_wide_s42=0.186  nn100_wide_s1=0.194  nn100_wide_s2=0.175  nn100_wide_s3=0.194
+     profile_tdlA_1000ns | Eb/N0   4.0 dB | BLER ls_lin_cfo=0.624  lmmse_empirical_cfo=0.038  dd_genie_cfo=0.029  nn100_narrow_s42=0.526  nn100_narrow_s1=0.557  nn100_narrow_s2=0.566  nn100_narrow_s3=0.595  nn100_narrow_s4=0.561  nn100_narrow_s5=0.531  nn100_narrow_s6=0.502  nn100_narrow_s7=0.565  nn100_narrow_s8=0.562  nn100_narrow_s9=0.575  nn100_wide_s42=0.072  nn100_wide_s1=0.078  nn100_wide_s2=0.068  nn100_wide_s3=0.077
+     profile_tdlA_1000ns | Eb/N0   4.5 dB | BLER ls_lin_cfo=0.457  lmmse_empirical_cfo=0.010  dd_genie_cfo=0.007  nn100_narrow_s42=0.415  nn100_narrow_s1=0.441  nn100_narrow_s2=0.453  nn100_narrow_s3=0.488  nn100_narrow_s4=0.449  nn100_narrow_s5=0.416  nn100_narrow_s6=0.393  nn100_narrow_s7=0.450  nn100_narrow_s8=0.453  nn100_narrow_s9=0.466  nn100_wide_s42=0.024  nn100_wide_s1=0.029  nn100_wide_s2=0.024  nn100_wide_s3=0.026
+     profile_tdlA_1000ns | Eb/N0   5.0 dB | BLER ls_lin_cfo=0.332  lmmse_empirical_cfo=0.003  dd_genie_cfo=0.002  nn100_narrow_s42=0.321  nn100_narrow_s1=0.342  nn100_narrow_s2=0.359  nn100_narrow_s3=0.401  nn100_narrow_s4=0.354  nn100_narrow_s5=0.320  nn100_narrow_s6=0.305  nn100_narrow_s7=0.357  nn100_narrow_s8=0.362  nn100_narrow_s9=0.374  nn100_wide_s42=0.010  nn100_wide_s1=0.011  nn100_wide_s2=0.009  nn100_wide_s3=0.010
+     profile_tdlA_1000ns | Eb/N0   5.5 dB | BLER ls_lin_cfo=0.236  lmmse_empirical_cfo=0.001  dd_genie_cfo=0.001  nn100_narrow_s42=0.248  nn100_narrow_s1=0.262  nn100_narrow_s2=0.278  nn100_narrow_s3=0.322  nn100_narrow_s4=0.276  nn100_narrow_s5=0.239  nn100_narrow_s6=0.233  nn100_narrow_s7=0.276  nn100_narrow_s8=0.283  nn100_narrow_s9=0.296  nn100_wide_s42=0.004  nn100_wide_s1=0.004  nn100_wide_s2=0.003  nn100_wide_s3=0.004
+     profile_tdlA_1000ns | Eb/N0   6.0 dB | BLER ls_lin_cfo=0.185  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.198  nn100_narrow_s1=0.209  nn100_narrow_s2=0.227  nn100_narrow_s3=0.270  nn100_narrow_s4=0.224  nn100_narrow_s5=0.192  nn100_narrow_s6=0.191  nn100_narrow_s7=0.224  nn100_narrow_s8=0.235  nn100_narrow_s9=0.242  nn100_wide_s42=0.002  nn100_wide_s1=0.002  nn100_wide_s2=0.002  nn100_wide_s3=0.002
+     profile_tdlA_1000ns | Eb/N0   6.5 dB | BLER ls_lin_cfo=0.145  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.162  nn100_narrow_s1=0.169  nn100_narrow_s2=0.185  nn100_narrow_s3=0.225  nn100_narrow_s4=0.181  nn100_narrow_s5=0.151  nn100_narrow_s6=0.155  nn100_narrow_s7=0.182  nn100_narrow_s8=0.192  nn100_narrow_s9=0.198  nn100_wide_s42=0.000  nn100_wide_s1=0.001  nn100_wide_s2=0.000  nn100_wide_s3=0.001
+     profile_tdlA_1000ns | Eb/N0   7.0 dB | BLER ls_lin_cfo=0.113  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.130  nn100_narrow_s1=0.137  nn100_narrow_s2=0.151  nn100_narrow_s3=0.188  nn100_narrow_s4=0.149  nn100_narrow_s5=0.120  nn100_narrow_s6=0.128  nn100_narrow_s7=0.150  nn100_narrow_s8=0.161  nn100_narrow_s9=0.161  nn100_wide_s42=0.000  nn100_wide_s1=0.000  nn100_wide_s2=0.000  nn100_wide_s3=0.000
+     profile_tdlA_1000ns | Eb/N0   7.5 dB | BLER ls_lin_cfo=0.094  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.111  nn100_narrow_s1=0.115  nn100_narrow_s2=0.126  nn100_narrow_s3=0.161  nn100_narrow_s4=0.125  nn100_narrow_s5=0.099  nn100_narrow_s6=0.107  nn100_narrow_s7=0.124  nn100_narrow_s8=0.138  nn100_narrow_s9=0.137  nn100_wide_s42=0.000  nn100_wide_s1=0.000  nn100_wide_s2=0.000  nn100_wide_s3=0.000
+     profile_tdlA_1000ns | Eb/N0   8.0 dB | BLER ls_lin_cfo=0.076  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.088  nn100_narrow_s1=0.093  nn100_narrow_s2=0.102  nn100_narrow_s3=0.136  nn100_narrow_s4=0.101  nn100_narrow_s5=0.081  nn100_narrow_s6=0.091  nn100_narrow_s7=0.103  nn100_narrow_s8=0.113  nn100_narrow_s9=0.112  nn100_wide_s42=0.000  nn100_wide_s1=0.000  nn100_wide_s2=0.000  nn100_wide_s3=0.000
+     profile_tdlA_1000ns | Eb/N0   8.5 dB | BLER ls_lin_cfo=0.063  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.074  nn100_narrow_s1=0.077  nn100_narrow_s2=0.086  nn100_narrow_s3=0.118  nn100_narrow_s4=0.084  nn100_narrow_s5=0.066  nn100_narrow_s6=0.076  nn100_narrow_s7=0.086  nn100_narrow_s8=0.095  nn100_narrow_s9=0.091  nn100_wide_s42=0.000  nn100_wide_s1=0.000  nn100_wide_s2=0.000  nn100_wide_s3=0.000
+     profile_tdlA_1000ns | Eb/N0   9.0 dB | BLER ls_lin_cfo=0.053  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.066  nn100_narrow_s1=0.065  nn100_narrow_s2=0.076  nn100_narrow_s3=0.104  nn100_narrow_s4=0.071  nn100_narrow_s5=0.053  nn100_narrow_s6=0.064  nn100_narrow_s7=0.074  nn100_narrow_s8=0.088  nn100_narrow_s9=0.078  nn100_wide_s42=0.000  nn100_wide_s1=0.000  nn100_wide_s2=0.000  nn100_wide_s3=0.000
+     profile_tdlA_1000ns | Eb/N0   9.5 dB | BLER ls_lin_cfo=0.043  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.056  nn100_narrow_s1=0.056  nn100_narrow_s2=0.064  nn100_narrow_s3=0.089  nn100_narrow_s4=0.061  nn100_narrow_s5=0.046  nn100_narrow_s6=0.055  nn100_narrow_s7=0.065  nn100_narrow_s8=0.075  nn100_narrow_s9=0.067  nn100_wide_s42=0.000  nn100_wide_s1=0.000  nn100_wide_s2=0.000  nn100_wide_s3=0.000
+     profile_tdlA_1000ns | Eb/N0  10.0 dB | BLER ls_lin_cfo=0.034  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.046  nn100_narrow_s1=0.047  nn100_narrow_s2=0.052  nn100_narrow_s3=0.078  nn100_narrow_s4=0.051  nn100_narrow_s5=0.036  nn100_narrow_s6=0.047  nn100_narrow_s7=0.055  nn100_narrow_s8=0.065  nn100_narrow_s9=0.057  nn100_wide_s42=0.000  nn100_wide_s1=0.000  nn100_wide_s2=0.000  nn100_wide_s3=0.000
+     profile_tdlA_1000ns | Eb/N0  10.5 dB | BLER ls_lin_cfo=0.035  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.045  nn100_narrow_s1=0.046  nn100_narrow_s2=0.050  nn100_narrow_s3=0.074  nn100_narrow_s4=0.048  nn100_narrow_s5=0.037  nn100_narrow_s6=0.045  nn100_narrow_s7=0.052  nn100_narrow_s8=0.063  nn100_narrow_s9=0.052  nn100_wide_s42=0.000  nn100_wide_s1=0.000  nn100_wide_s2=0.000  nn100_wide_s3=0.000
+     profile_tdlA_1000ns | Eb/N0  11.0 dB | BLER ls_lin_cfo=0.033  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.039  nn100_narrow_s1=0.041  nn100_narrow_s2=0.044  nn100_narrow_s3=0.065  nn100_narrow_s4=0.044  nn100_narrow_s5=0.032  nn100_narrow_s6=0.041  nn100_narrow_s7=0.046  nn100_narrow_s8=0.055  nn100_narrow_s9=0.046  nn100_wide_s42=0.000  nn100_wide_s1=0.000  nn100_wide_s2=0.000  nn100_wide_s3=0.000
+[02:22:50] OK  precision profile_tdlA_1000ns seed 999  (74.9 min)
+
+======================================================================
+[02:22:50] START  precision profile_tdlB_1000ns seed 999
+     profile_tdlB_1000ns | Eb/N0   2.5 dB | BLER ls_lin_cfo=0.999  lmmse_empirical_cfo=0.844  dd_genie_cfo=0.784  nn100_narrow_s42=0.980  nn100_narrow_s1=0.983  nn100_narrow_s2=0.984  nn100_narrow_s3=0.984  nn100_narrow_s4=0.984  nn100_narrow_s5=0.983  nn100_narrow_s6=0.977  nn100_narrow_s7=0.983  nn100_narrow_s8=0.983  nn100_narrow_s9=0.985  nn100_wide_s42=0.863  nn100_wide_s1=0.865  nn100_wide_s2=0.848  nn100_wide_s3=0.863
+     profile_tdlB_1000ns | Eb/N0   3.0 dB | BLER ls_lin_cfo=0.976  lmmse_empirical_cfo=0.476  dd_genie_cfo=0.398  nn100_narrow_s42=0.897  nn100_narrow_s1=0.912  nn100_narrow_s2=0.914  nn100_narrow_s3=0.916  nn100_narrow_s4=0.912  nn100_narrow_s5=0.902  nn100_narrow_s6=0.885  nn100_narrow_s7=0.910  nn100_narrow_s8=0.911  nn100_narrow_s9=0.913  nn100_wide_s42=0.528  nn100_wide_s1=0.542  nn100_wide_s2=0.511  nn100_wide_s3=0.532
+     profile_tdlB_1000ns | Eb/N0   3.5 dB | BLER ls_lin_cfo=0.857  lmmse_empirical_cfo=0.179  dd_genie_cfo=0.141  nn100_narrow_s42=0.739  nn100_narrow_s1=0.763  nn100_narrow_s2=0.772  nn100_narrow_s3=0.788  nn100_narrow_s4=0.774  nn100_narrow_s5=0.746  nn100_narrow_s6=0.716  nn100_narrow_s7=0.770  nn100_narrow_s8=0.771  nn100_narrow_s9=0.775  nn100_wide_s42=0.231  nn100_wide_s1=0.241  nn100_wide_s2=0.218  nn100_wide_s3=0.236
+     profile_tdlB_1000ns | Eb/N0   4.0 dB | BLER ls_lin_cfo=0.653  lmmse_empirical_cfo=0.056  dd_genie_cfo=0.043  nn100_narrow_s42=0.565  nn100_narrow_s1=0.595  nn100_narrow_s2=0.604  nn100_narrow_s3=0.636  nn100_narrow_s4=0.613  nn100_narrow_s5=0.566  nn100_narrow_s6=0.536  nn100_narrow_s7=0.604  nn100_narrow_s8=0.603  nn100_narrow_s9=0.617  nn100_wide_s42=0.085  nn100_wide_s1=0.090  nn100_wide_s2=0.081  nn100_wide_s3=0.089
+     profile_tdlB_1000ns | Eb/N0   4.5 dB | BLER ls_lin_cfo=0.465  lmmse_empirical_cfo=0.015  dd_genie_cfo=0.011  nn100_narrow_s42=0.411  nn100_narrow_s1=0.433  nn100_narrow_s2=0.450  nn100_narrow_s3=0.495  nn100_narrow_s4=0.458  nn100_narrow_s5=0.406  nn100_narrow_s6=0.386  nn100_narrow_s7=0.447  nn100_narrow_s8=0.455  nn100_narrow_s9=0.466  nn100_wide_s42=0.028  nn100_wide_s1=0.030  nn100_wide_s2=0.024  nn100_wide_s3=0.031
+     profile_tdlB_1000ns | Eb/N0   5.0 dB | BLER ls_lin_cfo=0.310  lmmse_empirical_cfo=0.004  dd_genie_cfo=0.003  nn100_narrow_s42=0.292  nn100_narrow_s1=0.310  nn100_narrow_s2=0.323  nn100_narrow_s3=0.379  nn100_narrow_s4=0.336  nn100_narrow_s5=0.282  nn100_narrow_s6=0.271  nn100_narrow_s7=0.326  nn100_narrow_s8=0.333  nn100_narrow_s9=0.344  nn100_wide_s42=0.009  nn100_wide_s1=0.009  nn100_wide_s2=0.008  nn100_wide_s3=0.010
+     profile_tdlB_1000ns | Eb/N0   5.5 dB | BLER ls_lin_cfo=0.196  lmmse_empirical_cfo=0.002  dd_genie_cfo=0.001  nn100_narrow_s42=0.199  nn100_narrow_s1=0.209  nn100_narrow_s2=0.224  nn100_narrow_s3=0.279  nn100_narrow_s4=0.231  nn100_narrow_s5=0.190  nn100_narrow_s6=0.183  nn100_narrow_s7=0.223  nn100_narrow_s8=0.237  nn100_narrow_s9=0.241  nn100_wide_s42=0.004  nn100_wide_s1=0.004  nn100_wide_s2=0.003  nn100_wide_s3=0.004
+     profile_tdlB_1000ns | Eb/N0   6.0 dB | BLER ls_lin_cfo=0.139  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.148  nn100_narrow_s1=0.152  nn100_narrow_s2=0.164  nn100_narrow_s3=0.217  nn100_narrow_s4=0.170  nn100_narrow_s5=0.138  nn100_narrow_s6=0.137  nn100_narrow_s7=0.166  nn100_narrow_s8=0.178  nn100_narrow_s9=0.180  nn100_wide_s42=0.001  nn100_wide_s1=0.001  nn100_wide_s2=0.001  nn100_wide_s3=0.001
+     profile_tdlB_1000ns | Eb/N0   6.5 dB | BLER ls_lin_cfo=0.096  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.106  nn100_narrow_s1=0.110  nn100_narrow_s2=0.120  nn100_narrow_s3=0.167  nn100_narrow_s4=0.124  nn100_narrow_s5=0.096  nn100_narrow_s6=0.102  nn100_narrow_s7=0.121  nn100_narrow_s8=0.132  nn100_narrow_s9=0.134  nn100_wide_s42=0.000  nn100_wide_s1=0.001  nn100_wide_s2=0.000  nn100_wide_s3=0.000
+     profile_tdlB_1000ns | Eb/N0   7.0 dB | BLER ls_lin_cfo=0.067  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.076  nn100_narrow_s1=0.080  nn100_narrow_s2=0.088  nn100_narrow_s3=0.129  nn100_narrow_s4=0.090  nn100_narrow_s5=0.071  nn100_narrow_s6=0.073  nn100_narrow_s7=0.090  nn100_narrow_s8=0.100  nn100_narrow_s9=0.096  nn100_wide_s42=0.000  nn100_wide_s1=0.000  nn100_wide_s2=0.000  nn100_wide_s3=0.000
+     profile_tdlB_1000ns | Eb/N0   7.5 dB | BLER ls_lin_cfo=0.048  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.059  nn100_narrow_s1=0.062  nn100_narrow_s2=0.067  nn100_narrow_s3=0.101  nn100_narrow_s4=0.070  nn100_narrow_s5=0.051  nn100_narrow_s6=0.057  nn100_narrow_s7=0.069  nn100_narrow_s8=0.077  nn100_narrow_s9=0.076  nn100_wide_s42=0.000  nn100_wide_s1=0.000  nn100_wide_s2=0.000  nn100_wide_s3=0.000
+     profile_tdlB_1000ns | Eb/N0   8.0 dB | BLER ls_lin_cfo=0.035  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.045  nn100_narrow_s1=0.044  nn100_narrow_s2=0.050  nn100_narrow_s3=0.079  nn100_narrow_s4=0.049  nn100_narrow_s5=0.038  nn100_narrow_s6=0.042  nn100_narrow_s7=0.052  nn100_narrow_s8=0.060  nn100_narrow_s9=0.056  nn100_wide_s42=0.000  nn100_wide_s1=0.000  nn100_wide_s2=0.000  nn100_wide_s3=0.000
+     profile_tdlB_1000ns | Eb/N0   8.5 dB | BLER ls_lin_cfo=0.027  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.036  nn100_narrow_s1=0.035  nn100_narrow_s2=0.039  nn100_narrow_s3=0.060  nn100_narrow_s4=0.040  nn100_narrow_s5=0.029  nn100_narrow_s6=0.036  nn100_narrow_s7=0.041  nn100_narrow_s8=0.047  nn100_narrow_s9=0.044  nn100_wide_s42=0.000  nn100_wide_s1=0.000  nn100_wide_s2=0.000  nn100_wide_s3=0.000
+     profile_tdlB_1000ns | Eb/N0   9.0 dB | BLER ls_lin_cfo=0.021  lmmse_empirical_cfo=0.000  dd_genie_cfo=0.000  nn100_narrow_s42=0.029  nn100_narrow_s1=0.029  nn100_narrow_s2=0.032  nn100_narrow_s3=0.051  nn100_narrow_s4=0.032  nn100_narrow_s5=0.023  nn100_narrow_s6=0.027  nn100_narrow_s7=0.035  nn100_narrow_s8=0.039  nn100_narrow_s9=0.035  nn100_wide_s42=0.000  nn100_wide_s1=0.000  nn100_wide_s2=0.000  nn100_wide_s3=0.000
+[03:21:39] OK  precision profile_tdlB_1000ns seed 999  (58.8 min)
+
+======================================================================
+[03:21:39] START  Apply PLAN.md rules
+# Revision run 4: automatic evaluation of the pre-registered rules
+
+Generated by scripts/analyze_rev4.py from the raw block-error flags. n/r = 10% BLER not reached
+inside the tested Eb/N0 window.
+
+## R1 Threshold stability between evaluation seeds 888 and 999
+
+102 receiver/scenario pairs; 90.2% differ by at most 0.1 dB (rule: at least 95%). Largest difference 0.314 dB. **FAIL**
+
+Pairs above the limit (their thresholds are not used; fixed-point BLER is used instead):
+
+- delay_tdlC_1500ns nn100_narrow_s8: -0.116 dB
+- delay_tdlC_2000ns nn100_narrow_s2: +0.164 dB
+- delay_tdlC_2000ns nn100_narrow_s7: +0.314 dB
+- delay_tdlC_2000ns nn100_narrow_s9: +0.201 dB
+- profile_tdlA_1000ns nn100_narrow_s8: +0.176 dB
+- profile_tdlB_1000ns nn100_narrow_s42: -0.122 dB
+- profile_tdlB_1000ns nn100_narrow_s1: -0.188 dB
+- profile_tdlB_1000ns nn100_narrow_s3: -0.118 dB
+- profile_tdlB_1000ns nn100_narrow_s5: -0.100 dB
+- profile_tdlB_1000ns nn100_narrow_s6: -0.154 dB
+
+## Pooled thresholds (both evaluation seeds, about 20k blocks per point)
+
+| Scenario | genie LMMSE | genie DD | LS | narrow neural (10 seeds) min / median / max | wide neural (4) min / max |
+|---|---|---|---|---|---|
+| delay_tdlC_100ns | 2.45 | 2.41 | 3.21 | 2.46 / 2.46 / 2.47 | 2.47 / 2.48 |
+| delay_tdlC_300ns | 2.93 | 2.87 | 3.70 | 3.11 / 3.14 / 3.16 | 2.93 / 2.94 |
+| delay_tdlC_1500ns | 4.16 | 4.05 | 7.42 | 6.58 / 6.84 / 7.43 | 4.80 / 4.83 |
+| delay_tdlC_2000ns | 4.42 | 4.28 | 10.84 | 9.01 / 9.64 / 11.09 | 5.38 / 5.47 |
+| profile_tdlA_1000ns | 3.60 | 3.50 | 7.31 | 7.44 / 8.06 / 9.15 | 3.80 / 3.86 |
+| profile_tdlB_1000ns | 3.74 | 3.65 | 6.40 | 6.40 / 6.77 / 7.46 | 3.88 / 3.94 |
+
+## R2 In-range agreement of the 10 narrow neural receivers
+
+delay_tdlC_100ns: span 0.012 dB, delay_tdlC_300ns: span 0.053 dB (rule: at most 0.15 dB). **PASS**
+
+## R3 Out-of-range outliers among the 10 narrow neural receivers
+
+Paired exact McNemar test at the fixed Eb/N0 of each scenario against the median seed, Holm-corrected over all 36 tests; outlier = significantly worse (adjusted p < 0.05) and threshold at least 0.3 dB worse. A receiver is called an outlier overall if it is one in at least 3 of the 4 scenarios.
+
+| Receiver | delay_tdlC_1500ns | delay_tdlC_2000ns | profile_tdlA_1000ns | profile_tdlB_1000ns |
+|---|---|---|---|---|
+| nn100_narrow_s42 | 0.0832 (-0.12 dB, p_adj 1.8e-08) | 0.0879 (-0.30 dB, p_adj 7.9e-07) | 0.0657 (-0.35 dB, p_adj 9.7e-13) | 0.0749 (-0.23 dB, p_adj 1.7e-28) |
+| nn100_narrow_s1 | 0.0847 (-0.07 dB, p_adj 1.9e-05) | 0.0893 (-0.25 dB, p_adj 3.7e-04) | 0.0667 (-0.21 dB, p_adj 4.2e-10) | 0.0774 (-0.20 dB, p_adj 7.6e-17) |
+| nn100_narrow_s2 | 0.0938 (+0.08 dB, p_adj 6.2e-06) | 0.0968 (+0.11 dB, p_adj 6.2e-03) | 0.0763 (+0.05 dB, p_adj 2.1e-03) | ref, BLER 0.0870 |
+| nn100_narrow_s3 | 0.1228 (+0.62 dB, p_adj 5.5e-169) **OUT** | 0.1329 (+1.43 dB, p_adj 4.5e-207) **OUT** | 0.1042 (+1.11 dB, p_adj 5.0e-163) **OUT** | 0.1287 (+0.70 dB, p_adj 4.7e-211) **OUT** |
+| nn100_narrow_s4 | 0.0921 (+0.05 dB, p_adj 1.1e-02) | ref, BLER 0.0936 | ref, BLER 0.0729 | 0.0890 (+0.05 dB, p_adj 1.5e-01) |
+| nn100_narrow_s5 | 0.0784 (-0.21 dB, p_adj 7.0e-27) | 0.0750 (-0.65 dB, p_adj 2.5e-66) | 0.0538 (-0.60 dB, p_adj 3.3e-84) | 0.0683 (-0.36 dB, p_adj 4.0e-65) |
+| nn100_narrow_s6 | 0.0789 (-0.23 dB, p_adj 9.6e-24) | 0.0873 (-0.34 dB, p_adj 2.1e-09) | 0.0648 (-0.37 dB, p_adj 8.4e-20) | 0.0719 (-0.31 dB, p_adj 2.5e-43) |
+| nn100_narrow_s7 | ref, BLER 0.0890 | 0.0949 (-0.04 dB, p_adj 2.4e-01) | 0.0752 (+0.05 dB, p_adj 5.5e-02) | 0.0890 (+0.03 dB, p_adj 1.5e-01) |
+| nn100_narrow_s8 | 0.0968 (+0.13 dB, p_adj 1.2e-14) | 0.1098 (+0.65 dB, p_adj 1.9e-53) **OUT** | 0.0881 (+0.39 dB, p_adj 2.5e-55) **OUT** | 0.0995 (+0.23 dB, p_adj 8.0e-30) |
+| nn100_narrow_s9 | 0.0971 (+0.14 dB, p_adj 7.6e-15) | 0.0978 (+0.22 dB, p_adj 3.7e-04) | 0.0797 (+0.26 dB, p_adj 1.6e-12) | 0.0958 (+0.17 dB, p_adj 1.2e-15) |
+
+Outliers overall: **1 of 10** (nn100_narrow_s3).
+
+## R4 Seed 3 replication: seed 3 is an outlier in 4 of 4 scenarios. **REPLICATED**
+
+## R5 Spread out of range vs in range and vs wide training
+
+- delay_tdlC_1500ns: narrow span 0.85 dB, wide span 0.03 dB, largest in-range narrow span 0.05 dB -> yes
+- delay_tdlC_2000ns: narrow span 2.08 dB, wide span 0.09 dB, largest in-range narrow span 0.05 dB -> yes
+- profile_tdlA_1000ns: narrow span 1.71 dB, wide span 0.07 dB, largest in-range narrow span 0.05 dB -> yes
+- profile_tdlB_1000ns: narrow span 1.06 dB, wide span 0.06 dB, largest in-range narrow span 0.05 dB -> yes
+
+Rule: the narrow span is at least 3.0x both, in every scenario. **PASS**
+
+## R6 Do in-range scores predict out-of-range BLER? (10 narrow seeds)
+
+Spearman rank correlation between the in-range score (sign set so that positive = predicts correctly: worse in range goes with worse out of range) and the out-of-range BLER at the fixed point; two-sided permutation p-value (20000 permutations).
+
+| In-range score | delay_tdlC_1500ns | delay_tdlC_2000ns | profile_tdlA_1000ns | profile_tdlB_1000ns |
+|---|---|---|---|---|
+| large validation set (BMD) | -0.10 (p 0.782) | +0.01 (p 1.000) | +0.01 (p 1.000) | +0.05 (p 0.891) |
+| training-log validation (BMD) | -0.68 (p 0.032) | -0.63 (p 0.053) | -0.63 (p 0.053) | -0.73 (p 0.018) |
+| in-range BLER delay_tdlC_100ns | -0.65 (p 0.050) | -0.65 (p 0.051) | -0.65 (p 0.051) | -0.60 (p 0.077) |
+| in-range BLER delay_tdlC_300ns | +0.22 (p 0.542) | +0.19 (p 0.607) | +0.19 (p 0.607) | +0.36 (p 0.316) |
+
+Rule: the large-set validation score 'predicts' out-of-range rank only if the correlation is positive with p < 0.05 in at least 3 of 4 scenarios. Found in 0 of 4. **NOT SHOWN TO PREDICT (n = 10)**
+
+Seed with the best large-set validation score: nn100_narrow_s9.
+
+## R7 Why does re-estimation from the true grid beat perfect CSI at long delays?
+
+| Scenario | perfect CSI (Sionna) | perfect CSI (ours) | perfect CSI + interference power | DD from true grid | genie LMMSE |
+|---|---|---|---|---|---|
+| oracle_tdlC_100ns | 2.26 | 2.26 | 2.25 | 2.25 | 2.40 |
+| oracle_tdlC_1500ns | 3.57 | 3.57 | 3.55 | 3.41 | 4.09 |
+| oracle_tdlC_2000ns | 3.84 | 3.84 | 3.77 | 3.56 | 4.33 |
+
+R7a our chain = Sionna's within 0.05 dB: **PASS**; R7b no change at 100 ns: **PASS**; R7c adding the interference power closes the gap at 1500 and 2000 ns: **NOT ACCEPTED**
+
+## Summary of verdicts
+
+- R1 stability: False
+- R2 in-range agreement: True
+- R3 outliers (count reported): True
+- R4 seed 3 replicates: True
+- R5 spread ratio: True
+- R6 validation predicts: False
+- R7a perfect-CSI chain matches Sionna: True
+- R7b interference-aware CSI unchanged at 100 ns: True
+- R7c explanation (overconfident LLRs) accepted: False
+
+[03:21:43] OK  Apply PLAN.md rules  (0.1 min)
+
+======================================================================
+
+Step                                   Status Minutes
+----                                   ------ -------
+Write configs                          OK           0
+Sanity checks (13)                     OK         0.5
+Known-answer verification suite (27)   OK         1.3
+Run-4 known-answer tests (7)           OK         0.8
+precision profile_tdlA_1000ns seed 888 OK        71.9
+precision profile_tdlB_1000ns seed 888 OK        54.5
+precision delay_tdlC_100ns seed 999    OK        25.9
+precision delay_tdlC_300ns seed 999    OK        24.6
+precision delay_tdlC_1500ns seed 999   OK        44.5
+precision delay_tdlC_2000ns seed 999   OK        68.6
+precision profile_tdlA_1000ns seed 999 OK        74.9
+precision profile_tdlB_1000ns seed 999 OK        58.8
+Apply PLAN.md rules                    OK         0.1
+
+
+Total time: 7.1 h
+**********************
+Windows PowerShell transcript end
+End time: 20261201032143
+**********************

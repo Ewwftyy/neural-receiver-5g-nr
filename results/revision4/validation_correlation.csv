@@ -1,0 +1,17 @@
+in_range_score,scenario,spearman_rho,p_perm
+large validation set (BMD),delay_tdlC_1500ns,-0.1030,0.7818
+large validation set (BMD),delay_tdlC_2000ns,0.0061,1.0000
+large validation set (BMD),profile_tdlA_1000ns,0.0061,1.0000
+large validation set (BMD),profile_tdlB_1000ns,0.0545,0.8907
+training-log validation (BMD),delay_tdlC_1500ns,-0.6829,0.0323
+training-log validation (BMD),delay_tdlC_2000ns,-0.6342,0.0529
+training-log validation (BMD),profile_tdlA_1000ns,-0.6342,0.0529
+training-log validation (BMD),profile_tdlB_1000ns,-0.7317,0.0185
+in-range BLER delay_tdlC_100ns,delay_tdlC_1500ns,-0.6485,0.0500
+in-range BLER delay_tdlC_100ns,delay_tdlC_2000ns,-0.6485,0.0508
+in-range BLER delay_tdlC_100ns,profile_tdlA_1000ns,-0.6485,0.0508
+in-range BLER delay_tdlC_100ns,profile_tdlB_1000ns,-0.6000,0.0768
+in-range BLER delay_tdlC_300ns,delay_tdlC_1500ns,0.2242,0.5416
+in-range BLER delay_tdlC_300ns,delay_tdlC_2000ns,0.1879,0.6067
+in-range BLER delay_tdlC_300ns,profile_tdlA_1000ns,0.1879,0.6067
+in-range BLER delay_tdlC_300ns,profile_tdlB_1000ns,0.3576,0.3155
